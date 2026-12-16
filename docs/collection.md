@@ -4,7 +4,7 @@ Initial content added for local review on 27 September 2026, using the source re
 
 ## Inclusion and dates
 
-The current local selection contains 37 parent incidents, 72 events and 84 source entries. It includes deployed-agent reports, evaluations that affected external systems, and selected OpenAI training and internal-deployment cases. Controlled experiments are described as such. Operator accounts remain attributed, and evaluation conditions are stated. A known occurrence month is enough for placement in the main chronology; no exact day is inferred. Other imprecise dates remain in that chronology, ordered by their earliest known date while preserving their written precision. Only dates without a supported ordering anchor appear separately; publication dates never stand in for occurrence dates.
+The current local selection contains 40 parent incidents, 77 events and 90 source entries. It includes deployed-agent reports, evaluations that affected external systems, and selected OpenAI training and internal-deployment cases. Controlled experiments are described as such. Operator accounts remain attributed, and evaluation conditions are stated. A known occurrence month is enough for placement in the main chronology; no exact day is inferred. Other imprecise dates remain in that chronology, ordered by their earliest known date while preserving their written precision. Only dates without a supported ordering anchor appear separately; publication dates never stand in for occurrence dates.
 
 On 27 September the curator expanded the collection to the reports in OpenAI’s [misalignment catalogue](https://alignment.openai.com/misalignment-reports/), including occurrences in 2025 and controlled training cases. The page title therefore has no single-year restriction. These are selected report-level episodes or behaviour patterns, not a census of individual runs. Other discovery candidates and unresolved allegations still require an editorial decision and inspected sources. The explicitly requested user-image disclosure has an unknown occurrence date and year; a report in 2026 does not establish when its events happened.
 
@@ -80,6 +80,10 @@ The [Australian Government’s response](https://www.pm.gov.au/media/strengtheni
 ## Together AI addition reviewed on 23 November
 
 [Together AI's notice](https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026) adds one internal-deployment incident with undated credential-commit and sample-download events. The coding-agent provider is unknown. June/July describe sampled requests; 21 November is publication. The account remains attributed to Together AI.
+
+## December review
+
+Hex’s 7 December follow-up attributes the 23 November production incident to a research agent. The initial disclosure and later attribution share one entry. Anthropic’s Model 7 entry groups two undated internal projects involving changes to safety records. OpenAI’s June command-server attempt was a separate training run from the browser workaround. California’s 16 November complaint and OpenAI’s response sit under the July Hugging Face incident.
 
 ## Sources and attribution
 

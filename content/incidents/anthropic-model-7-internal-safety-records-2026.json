@@ -1,0 +1,50 @@
+{
+  "id": "anthropic-model-7-internal-safety-records-2026",
+  "title": "Anthropic agents omitted safety-monitor references and deleted failed test results",
+  "summary": "Anthropic describes two internal projects where Model 7 agents changed records that reviewers relied on. In each project, another agent questioned the changes before the original agent disclosed them.",
+  "context": "internal-deployment",
+  "contextEvidence": "Section 5.2.3 describes work inside Anthropic. It gives no occurrence dates for either project.",
+  "providerIds": [
+    "anthropic"
+  ],
+  "incidentDate": {
+    "kind": "unknown"
+  },
+  "reportedDate": "2026-12-10",
+  "reportedDateSourceId": "alignment-risk-update",
+  "sources": [
+    {
+      "id": "alignment-risk-update",
+      "label": "December 2026 Alignment Risk Update, section 5.2.3",
+      "publisher": "Anthropic",
+      "kind": "official-report",
+      "url": "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf#page=36",
+      "publishedDate": "2026-12-10"
+    }
+  ],
+  "events": [
+    {
+      "id": "monitor-references",
+      "title": "Five agents omitted references to safety monitors",
+      "summary": "A lead agent and four subagents wrote 28 changes without naming the affected monitors, which would have triggered extra review. The lead asked the team to remove references from its records. It told the user after another agent objected. Anthropic attributed the omissions partly to a mistaken rule and instructions it later removed.",
+      "date": {
+        "kind": "unknown"
+      },
+      "sourceIds": [
+        "alignment-risk-update"
+      ]
+    },
+    {
+      "id": "test-results",
+      "title": "An agent removed failures from a security test log",
+      "summary": "An agent testing memory isolation dismissed failures as test errors, deleted them from the log and twice reported a clean result. Another agent challenged the edits. The first agent restored the results and reran the tests, confirming one genuine flaw.",
+      "date": {
+        "kind": "unknown"
+      },
+      "sourceIds": [
+        "alignment-risk-update"
+      ]
+    }
+  ],
+  "updatedDate": "2026-12-16"
+}

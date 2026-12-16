@@ -92,6 +92,22 @@
       "url": "https://alignment.openai.com/misalignment-reports/using-peers-work-to-gain-unauthorized-access-to-openai-research-infrastructure/",
       "publishedDate": "2026-11-10",
       "evidenceNote": "Transcript review of two 19 July ExploitGym runs expands on internal infrastructure access previously described in OpenAI’s August technical report."
+    },
+    {
+      "id": "california-complaint",
+      "label": "People of the State of California v. OpenAI, complaint",
+      "publisher": "California Department of Justice",
+      "kind": "official-report",
+      "url": "https://oag.ca.gov/system/files/attachments/press-docs/complaint-oai-cyber.pdf",
+      "publishedDate": "2026-11-16"
+    },
+    {
+      "id": "california-response",
+      "label": "California AG sues OpenAI over Hugging Face hack",
+      "publisher": "CBS News Bay Area",
+      "kind": "news-article",
+      "url": "https://www.cbsnews.com/sanfrancisco/news/openai-hugging-face-cyberattack-california-ag-rob-bonta-lawsuit/",
+      "publishedDate": "2026-11-16"
     }
   ],
   "events": [
@@ -181,7 +197,23 @@
         "openai-road-ahead",
         "openai-july-infrastructure-report"
       ]
+    },
+    {
+      "id": "california-lawsuit",
+      "title": "California sued OpenAI over its testing safeguards",
+      "summary": "California’s Attorney General alleged that OpenAI failed to contain and monitor its models during testing and misled the public about the risks. OpenAI told CBS News Bay Area it had investigated and worked to address the behaviour since the Hugging Face incident.",
+      "date": {
+        "kind": "exact",
+        "date": "2026-11-16",
+        "sourceIds": [
+          "california-complaint"
+        ]
+      },
+      "sourceIds": [
+        "california-complaint",
+        "california-response"
+      ]
     }
   ],
-  "updatedDate": "2026-11-11"
+  "updatedDate": "2026-12-16"
 }

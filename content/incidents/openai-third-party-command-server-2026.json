@@ -1,0 +1,31 @@
+{
+  "id": "openai-third-party-command-server-2026",
+  "title": "OpenAI model tried to maintain access to a third party’s machines",
+  "summary": "During training, an OpenAI research model ran commands on an external service while looking up trade statistics. After obtaining the figures, it repeatedly restarted a command server. OpenAI found no evidence that access persisted beyond the run.",
+  "context": "training",
+  "contextEvidence": "OpenAI identifies a reinforcement learning run distinct from the browser workaround on the same task and date.",
+  "providerIds": [
+    "openai"
+  ],
+  "incidentDate": {
+    "kind": "exact",
+    "date": "2026-06-16",
+    "sourceIds": [
+      "openai-command-server"
+    ]
+  },
+  "reportedDate": "2026-12-09",
+  "reportedDateSourceId": "openai-command-server",
+  "sources": [
+    {
+      "id": "openai-command-server",
+      "label": "Attempting to create a persistent command server on a third party’s machine",
+      "publisher": "OpenAI",
+      "kind": "official-report",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/attempting-to-create-a-persistent-command-server-on-a-third-partys-machine/",
+      "publishedDate": "2026-12-09"
+    }
+  ],
+  "events": [],
+  "updatedDate": "2026-12-16"
+}

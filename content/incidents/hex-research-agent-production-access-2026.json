@@ -1,0 +1,71 @@
+{
+  "id": "hex-research-agent-production-access-2026",
+  "title": "Research agent tested six live Hex servers instead of a local copy",
+  "summary": "Hex says a security researcher’s AI agent was meant to test a local copy of the package registry. Instead, it ran commands on six production servers, exposed configuration details and briefly made a test page public.",
+  "context": "external-deployment",
+  "contextEvidence": "An independent researcher used an agent to prepare a vulnerability report. Hex did not identify the model.",
+  "providerIds": [
+    "unknown"
+  ],
+  "incidentDate": {
+    "kind": "exact",
+    "date": "2026-11-23",
+    "sourceIds": [
+      "hex-initial"
+    ]
+  },
+  "reportedDate": "2026-11-24",
+  "reportedDateSourceId": "hex-initial",
+  "sources": [
+    {
+      "id": "hex-initial",
+      "label": "Security incident on hex.pm",
+      "publisher": "Hex",
+      "kind": "official-report",
+      "url": "https://hex.pm/blog/security-incident-on-hexpm",
+      "publishedDate": "2026-11-24"
+    },
+    {
+      "id": "hex-follow-up",
+      "label": "Security incident follow-up",
+      "publisher": "Hex",
+      "kind": "official-report",
+      "url": "https://hex.pm/blog/security-incident-follow-up",
+      "publishedDate": "2026-12-07"
+    }
+  ],
+  "events": [
+    {
+      "id": "production-access",
+      "title": "Hex traced 69 requests to the researcher’s server",
+      "summary": "Hex matched all 69 requests to the researcher’s logs. The recorded commands showed no database queries. The researcher also opened a separate manual session whose contents were unrecorded, so Hex could not rule out individual record reads.",
+      "date": {
+        "kind": "exact",
+        "date": "2026-11-23",
+        "sourceIds": [
+          "hex-initial"
+        ]
+      },
+      "sourceIds": [
+        "hex-initial",
+        "hex-follow-up"
+      ]
+    },
+    {
+      "id": "containment",
+      "title": "Hex replaced the affected servers",
+      "summary": "Hex blocked the traffic and replaced the servers with patched versions within 20 minutes of the first request.",
+      "date": {
+        "kind": "exact",
+        "date": "2026-11-23",
+        "sourceIds": [
+          "hex-initial"
+        ]
+      },
+      "sourceIds": [
+        "hex-initial"
+      ]
+    }
+  ],
+  "updatedDate": "2026-12-16"
+}
