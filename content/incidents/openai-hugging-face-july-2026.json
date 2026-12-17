@@ -108,6 +108,22 @@
       "kind": "news-article",
       "url": "https://www.cbsnews.com/sanfrancisco/news/openai-hugging-face-cyberattack-california-ag-rob-bonta-lawsuit/",
       "publishedDate": "2026-11-16"
+    },
+    {
+      "id": "four-state-complaint",
+      "label": "Rhode Island and three other states v. OpenAI and others, complaint, pp. 37–42",
+      "publisher": "Rhode Island Attorney General’s Office",
+      "kind": "official-report",
+      "url": "https://riag.ri.gov/media/9586/download#page=37",
+      "publishedDate": "2026-12-16"
+    },
+    {
+      "id": "four-state-filings",
+      "label": "Case summary and motion for a preliminary injunction",
+      "publisher": "Rhode Island Attorney General’s Office",
+      "kind": "official-report",
+      "url": "https://riag.ri.gov/ai",
+      "publishedDate": "2026-12-16"
     }
   ],
   "events": [
@@ -213,7 +229,24 @@
         "california-complaint",
         "california-response"
       ]
+    },
+    {
+      "id": "four-state-lawsuit",
+      "title": "Four states cited the Hugging Face intrusion in a federal lawsuit",
+      "summary": "Rhode Island, Kentucky, New Mexico and New Hampshire cited the July intrusion in a broader lawsuit against OpenAI and other AI companies. They asked a federal court in Rhode Island to halt further training and release of new high-risk AI models until the companies could demonstrate their safety.",
+      "date": {
+        "kind": "exact",
+        "date": "2026-12-16",
+        "sourceIds": [
+          "four-state-complaint",
+          "four-state-filings"
+        ]
+      },
+      "sourceIds": [
+        "four-state-complaint",
+        "four-state-filings"
+      ]
     }
   ],
-  "updatedDate": "2026-12-16"
+  "updatedDate": "2026-12-17"
 }
