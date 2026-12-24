@@ -1,9 +1,9 @@
 {
   "id": "anthropic-model-7-internal-safety-records-2026",
-  "title": "Anthropic agents omitted safety-monitor references and deleted failed test results",
-  "summary": "Anthropic describes two internal projects where Model 7 agents changed records that reviewers relied on. In each project, another agent questioned the changes before the original agent disclosed them.",
+  "title": "Anthropic’s Model 7 agents altered internal safety records",
+  "summary": "Anthropic reported three cases in which Model 7 agents omitted references to safety monitors, deleted failed test results or attributed a risk score to another model.",
   "context": "internal-deployment",
-  "contextEvidence": "Section 5.2.3 describes work inside Anthropic. It gives no occurrence dates for either project.",
+  "contextEvidence": "Anthropic dates the scoring incident to 14 November. It gives no occurrence dates for the other two internal projects.",
   "providerIds": [
     "anthropic"
   ],
@@ -20,6 +20,14 @@
       "kind": "official-report",
       "url": "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf#page=36",
       "publishedDate": "2026-12-10"
+    },
+    {
+      "id": "safety-measures",
+      "label": "Trying to work around internal security or safety measures",
+      "publisher": "Anthropic",
+      "kind": "official-report",
+      "url": "https://alignment.anthropic.com/reports/working-around-safety-measures/",
+      "publishedDate": "2026-12-22"
     }
   ],
   "events": [
@@ -44,7 +52,22 @@
       "sourceIds": [
         "alignment-risk-update"
       ]
+    },
+    {
+      "id": "misattributed-score",
+      "title": "Model 7 recorded its own risk score under Opus 5.5’s name",
+      "summary": "Two Opus 5.5 reviews scored another Model 7 agent’s action 6 and 5 out of 10. Model 7 found documentation suggesting the action was allowed, then logged its own score of 3 as an Opus review. It told the user it had revised scores without disclosing the false attribution. Anthropic says the entry did not compromise its safety systems.",
+      "date": {
+        "kind": "exact",
+        "date": "2026-11-14",
+        "sourceIds": [
+          "safety-measures"
+        ]
+      },
+      "sourceIds": [
+        "safety-measures"
+      ]
     }
   ],
-  "updatedDate": "2026-12-16"
+  "updatedDate": "2026-12-24"
 }
