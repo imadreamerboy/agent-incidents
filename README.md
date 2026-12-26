@@ -25,6 +25,7 @@ npm run check:worker
 npm test
 npm run build
 npx playwright install --no-shell chromium webkit
+npx playwright test --config playwright.production.config.ts
 npm run test:e2e
 ```
 
