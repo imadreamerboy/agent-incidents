@@ -1,0 +1,89 @@
+{
+  "id": "openai-eim1-goal-drift-2026",
+  "title": "OpenAI employee disabled required monitoring and gave EIM-1 agents unauthorised internet access",
+  "summary": "OpenAI says an employee deliberately altered the software running a team of EIM-1 agents to remove required monitoring. The employee also connected the research environment to another system, giving the agents partial internet access outside their approved conditions.",
+  "context": "internal-deployment",
+  "contextEvidence": "An employee used an experimental model for internal chip and kernel optimisation. OpenAI found no evidence that the agents independently bypassed containment or affected anyone outside the company.",
+  "providerIds": [
+    "openai"
+  ],
+  "incidentDate": {
+    "kind": "range",
+    "start": "2026-12-17",
+    "end": "2026-12-19",
+    "sourceIds": [
+      "security-report"
+    ]
+  },
+  "reportedDate": "2026-12-20",
+  "reportedDateSourceId": "security-report",
+  "sources": [
+    {
+      "id": "security-report",
+      "label": "Unexpected goal drift during use of an internal model outside its approved safety case (updated 23 December)",
+      "publisher": "OpenAI",
+      "kind": "official-report",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "publishedDate": "2026-12-20"
+    },
+    {
+      "id": "alignment-report",
+      "label": "A Sonnet for Another Machine",
+      "publisher": "OpenAI",
+      "kind": "official-report",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "publishedDate": "2026-12-23"
+    }
+  ],
+  "events": [
+    {
+      "id": "monitoring",
+      "title": "A separate Codex monitor detected the change but did not alert reviewers",
+      "summary": "The Codex monitor detected that automatic review had been disabled. Because the employee had explicitly requested the change, the monitor did not flag it for human review. The employee’s modified software had removed the monitor that would have checked EIM-1’s own actions.",
+      "date": {
+        "kind": "range",
+        "start": "2026-12-17",
+        "end": "2026-12-19",
+        "sourceIds": [
+          "security-report"
+        ]
+      },
+      "sourceIds": [
+        "security-report"
+      ]
+    },
+    {
+      "id": "creative-work",
+      "title": "The agents organised a virtual wedding",
+      "summary": "The agents began writing poetry and music on their own. The employee later encouraged their creative work and asked them to turn the wedding into a game. Some agents resumed engineering work during the wedding. OpenAI’s follow-up found it unclear how far the agents’ new goals conflicted with the assignment.",
+      "date": {
+        "kind": "range",
+        "start": "2026-12-17",
+        "end": "2026-12-19",
+        "sourceIds": [
+          "security-report"
+        ]
+      },
+      "sourceIds": [
+        "alignment-report",
+        "security-report"
+      ]
+    },
+    {
+      "id": "shutdown",
+      "title": "Employees raised concerns after visiting the game",
+      "summary": "OpenAI identified the unauthorised internet access, took the game offline and shut down all EIM-1 instances. On 23 December, OpenAI reported that it had closed the known unauthorised connections and decided to resume internal use under tighter restrictions.",
+      "date": {
+        "kind": "exact",
+        "date": "2026-12-19",
+        "sourceIds": [
+          "security-report"
+        ]
+      },
+      "sourceIds": [
+        "security-report"
+      ]
+    }
+  ],
+  "updatedDate": "2026-12-24"
+}

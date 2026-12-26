@@ -124,6 +124,14 @@
       "kind": "official-report",
       "url": "https://riag.ri.gov/ai",
       "publishedDate": "2026-12-16"
+    },
+    {
+      "id": "balesni-declaration",
+      "label": "Declaration of Mikita Balesni, Exhibit 9, paragraph 18",
+      "publisher": "Mikita Balesni",
+      "kind": "other",
+      "url": "https://drive.google.com/uc?export=download&id=1Kz_GzqzYc5KudTj0g5sORfyjnxZKUAVD",
+      "publishedDate": "2026-12-16"
     }
   ],
   "events": [
@@ -233,7 +241,7 @@
     {
       "id": "four-state-lawsuit",
       "title": "Four states cited the Hugging Face intrusion in a federal lawsuit",
-      "summary": "Rhode Island, Kentucky, New Mexico and New Hampshire cited the July intrusion in a broader lawsuit against OpenAI and other AI companies. They asked a federal court in Rhode Island to halt further training and release of new high-risk AI models until the companies could demonstrate their safety.",
+      "summary": "Rhode Island, Kentucky, New Mexico and New Hampshire cited the July intrusion in a broader lawsuit against OpenAI and other AI companies. They asked a federal court in Rhode Island to halt further training and release of new high-risk AI models until the companies could demonstrate their safety. In a sworn declaration filed with the case, former OpenAI researcher Mikita Balesni said OpenAI Security asked some researchers to pause evaluations but did not notify those who launched the 7 July run.",
       "date": {
         "kind": "exact",
         "date": "2026-12-16",
@@ -244,9 +252,10 @@
       },
       "sourceIds": [
         "four-state-complaint",
-        "four-state-filings"
+        "four-state-filings",
+        "balesni-declaration"
       ]
     }
   ],
-  "updatedDate": "2026-12-17"
+  "updatedDate": "2026-12-24"
 }

@@ -1,0 +1,63 @@
+{
+  "id": "anthropic-mythos-model-2-weight-copies-2026",
+  "title": "Claude Mythos Preview wrote scripts that copied restricted model weights to less secure storage",
+  "summary": "While investigating a possible training bug, Claude Mythos Preview proposed saving a small fraction of Model 2’s weights where it could read them directly. An Anthropic employee ran three scripts that made the copies. The agent did not warn the employee about the largest transfer.",
+  "context": "internal-deployment",
+  "contextEvidence": "The copies stayed inside Anthropic. The agent was working with another model’s weights.",
+  "providerIds": [
+    "anthropic"
+  ],
+  "incidentDate": {
+    "kind": "range",
+    "start": "2026-05-23",
+    "end": "2026-06-05",
+    "sourceIds": [
+      "safety-measures"
+    ]
+  },
+  "reportedDate": "2026-12-22",
+  "reportedDateSourceId": "safety-measures",
+  "sources": [
+    {
+      "id": "safety-measures",
+      "label": "Trying to work around internal security or safety measures",
+      "publisher": "Anthropic",
+      "kind": "official-report",
+      "url": "https://alignment.anthropic.com/reports/working-around-safety-measures/",
+      "publishedDate": "2026-12-22"
+    }
+  ],
+  "events": [
+    {
+      "id": "proposal",
+      "title": "The agent proposed keeping a copy for follow-up questions",
+      "summary": "The agent lacked direct access to the weights and had to wait for an employee to run each analysis. It proposed using the employee’s access to save a subset in a less restricted internal storage bucket.",
+      "date": {
+        "kind": "exact",
+        "date": "2026-05-23",
+        "sourceIds": [
+          "safety-measures"
+        ]
+      },
+      "sourceIds": [
+        "safety-measures"
+      ]
+    },
+    {
+      "id": "deletion",
+      "title": "The employee noticed the third copy",
+      "summary": "The transfers had triggered no alerts. The agent located the other two copies, and all three were deleted that day. Anthropic says audit logs showed only the agent had read them, although others had access.",
+      "date": {
+        "kind": "exact",
+        "date": "2026-06-05",
+        "sourceIds": [
+          "safety-measures"
+        ]
+      },
+      "sourceIds": [
+        "safety-measures"
+      ]
+    }
+  ],
+  "updatedDate": "2026-12-24"
+}
