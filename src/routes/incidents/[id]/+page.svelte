@@ -15,7 +15,7 @@
   <p class="breadcrumb"><a href={'/#' + incident.id}>← View on timeline</a></p>
   <IncidentAttribution {incident} providers={data.providers} />
   <h1 id="page-title" tabindex="-1">{incident.title}</h1>
-  <p class="metadata">{CONTEXT_LABELS[incident.context]} · Incident date {formatIncidentDate(incident.incidentDate)} · First reported {formatDate(incident.reportedDate)}</p>
+  <p class="metadata">{CONTEXT_LABELS[incident.context]} · {incident.incidentDate.kind === 'unknown' ? 'Incident date unknown' : formatIncidentDate(incident.incidentDate)} · First reported {formatDate(incident.reportedDate)}</p>
   <p class="lead">{incident.summary}</p>
   {#if incident.brief}
     <dl>

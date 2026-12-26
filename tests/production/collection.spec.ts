@@ -93,3 +93,16 @@ test('production feed links match the HTML change log and real case pages', asyn
     expect((await request.get(new URL(item.url).pathname)).status()).toBe(200);
   }
 });
+
+test('case citations and chronology work without JavaScript', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL, viewport: { width: 320, height: 800 } });
+  await page.goto('/incidents/openai-eim1-goal-drift-2026/');
+  await expect(page.locator('h1')).toContainText('OpenAI employee');
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', await page.locator('h1').innerText());
+  await page.getByRole('link', { name: 'Source 1', exact: true }).click();
+  await expect(page.locator('.sources li:target')).toHaveCount(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await page.getByRole('link', { name: 'View on timeline' }).click();
+  await expect(page.locator('#openai-eim1-goal-drift-2026')).toBeInViewport();
+  await page.close();
+});

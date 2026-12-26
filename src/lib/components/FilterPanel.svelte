@@ -55,7 +55,7 @@
       {/each}
     </div>
   </div>
-  {#if view.behaviours?.length}<p class="note">Behaviour tags cover a selection of cases. <a href="/about/#methodology">How we classify them</a></p>{/if}
+  {#if view.behaviours?.length}<p class="note">Behaviour tags cover a selection of cases. <a href="/about/#methodology">How I classify them</a></p>{/if}
 </div>
 
 <style>

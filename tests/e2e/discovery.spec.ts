@@ -43,7 +43,7 @@ test('incident page keeps the filtered timeline and the source of each line', as
   await expect(page.locator('#event--example-incident-a--task-assigned')).toBeVisible();
   await page.goto('/incidents/example-unknown-date/');
   await expect(page.locator('dl')).toHaveCount(0);
-  await expect(page.locator('.metadata')).toContainText('Unknown');
+  await expect(page.locator('.metadata')).toContainText('Incident date unknown');
 });
 
 test('change feed retains corrections and escapes XML', async ({ page, request }) => {
