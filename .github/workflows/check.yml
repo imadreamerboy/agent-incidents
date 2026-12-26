@@ -21,6 +21,15 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps --no-shell chromium webkit
+      - run: npx playwright test --config playwright.production.config.ts
+      - name: Record tested revision and public content
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          echo "Pull request head: ${PR_HEAD:-n/a}" >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+          node scripts/release-manifest.mjs >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: failure()

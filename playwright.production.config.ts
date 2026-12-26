@@ -1,0 +1,13 @@
+import { defineConfig, devices } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './tests/production',
+  forbidOnly: true,
+  use: { ...devices['Desktop Chrome'], channel: 'chromium', baseURL: 'http://127.0.0.1:4173', trace: 'retain-on-failure' },
+  webServer: {
+    command: 'npm run preview:static',
+    url: 'http://127.0.0.1:4173',
+    reuseExistingServer: false,
+    timeout: 60_000
+  }
+});

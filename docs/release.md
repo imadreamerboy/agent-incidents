@@ -44,3 +44,9 @@ Record the deployed Worker version IDs in the release receipt. For rollback, sel
 The website must not connect to the internal research store. Approved records can later be exported to a separate D1 database with a bounded read-only API. Everything returned by that API is public content. Query limits control usage; they do not make returned records private.
 
 Database schemas and application code may be public while credentials and database contents remain separately controlled. A public build must continue to work with reviewed records or labelled sample data.
+
+## Main and production checks
+
+Run `npm run build`, then `npx playwright test --config playwright.production.config.ts` before the separate demo suite. Check compares the real site with the reviewed JSON. The job summary records the tested checkout (the merge result for pull requests), the PR head when applicable, the content tree, counts, IDs, editorial date and homepage digest.
+
+For a release, build from a clean checkout of remote main. Run `node scripts/release-manifest.mjs --release` immediately before deploying. It requires the GitHub CLI, a matching remote revision and a successful Check push run. Stop if the content tree or IDs differ from the approved run. Record the output with the Worker version and compare the live homepage digest using `curl -fsSL https://agent-incidents.com/ | shasum -a 256`. Investigate differences before claiming parity. A queued release can legitimately lag main. No CI job deploys the site.
