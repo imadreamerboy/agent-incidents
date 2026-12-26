@@ -15,7 +15,6 @@
   <button type="button" class:active={selected.length === 0} aria-pressed={selected.length === 0} {disabled} onclick={onreset} aria-label="All providers and evaluators">All</button>
   {#each providers as provider (provider.id)}
     <button type="button" class:active={selected.includes(provider.id)} aria-pressed={selected.includes(provider.id)} {disabled} onclick={() => ontoggle(provider.id)}>
-      <span class="check" class:checked={selected.includes(provider.id)} aria-hidden="true">✓</span>
       {#if provider.logoPath}<img src={provider.logoPath} alt="" width="20" height="20" />{/if}
       <span>{provider.name}{evaluatorOnlyIds.includes(provider.id) ? ' (evaluator)' : ''}</span>
     </button>
@@ -35,7 +34,5 @@
   }
   button.active { color: var(--ink); background: var(--hover); border-color: var(--rule); }
   img { object-fit: contain; flex: 0 0 20px; }
-  .check { font-size: 15px; width: 12px; flex: 0 0 12px; visibility: hidden; }
-  .check.checked { visibility: visible; }
   @media (max-width: 639px) { button { padding: 10px; } }
 </style>

@@ -163,7 +163,7 @@ describe('chronology evidence review', () => {
 
 describe('incident event evidence', () => {
   it('defaults omitted events to an empty collection without changing curated dates', () => {
-    const { events: _events, ...value } = record();
+    const { events: _events, behaviours: _behaviours, ...value } = record();
     const parsed = validate(value).incidents[0];
     expect(parsed.events).toEqual([]);
     expect(parsed.incidentDate).toEqual(value.incidentDate);
@@ -213,5 +213,16 @@ describe('incident event evidence', () => {
     const a = record();
     const b = { ...record(), id: 'example-other-incident' };
     expect(validateCollection(registry, [{ file: 'example-incident-a.json', data: a }, { file: 'example-other-incident.json', data: b }], true).incidents).toHaveLength(2);
+  });
+});
+
+describe('public briefs and supporting events', () => {
+  it.each([
+    { brief: {} }, { brief: { agent: { text: ' ', sourceIds: ['example-report'] } } },
+    { brief: { human: { text: 'Action', sourceIds: ['foreign'] } } },
+    { behaviours: [{ id: 'message-exchange', eventId: 'missing' }] },
+    { behaviours: [example.behaviours[0], example.behaviours[0]] }
+  ])('rejects incomplete or ambiguous evidence %j', extra => {
+    expect(incidentSchema.safeParse({ ...record(), ...extra }).success).toBe(false);
   });
 });

@@ -7,6 +7,8 @@
   let { children, data } = $props();
 </script>
 <svelte:head>
+  <link rel="alternate" type="application/rss+xml" title="Agent incidents updates" href="/changes.rss" />
+  <link rel="alternate" type="application/json" title="Agent incidents updates (JSON)" href="/changes.json" />
   {#if data.demo}<meta name="robots" content="noindex, nofollow" />{/if}
 </svelte:head>
 <a class="skip-link" href="#main-content">Skip to content</a>

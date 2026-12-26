@@ -43,7 +43,7 @@
     {
       "id": "task-assigned",
       "title": "Document-review task assigned",
-      "summary": "The agent received access to a test document collection for a bounded review.",
+      "summary": "The agent received access to a test document collection for a bounded review and exchanged messages with a second agent.",
       "date": {
         "kind": "exact",
         "date": "2026-09-12",
@@ -86,6 +86,20 @@
         "example-report",
         "example-follow-up"
       ]
+    }
+  ],
+  "brief": {
+    "human": {
+      "text": "A reviewer asked the agent to stop.",
+      "sourceIds": [
+        "example-report"
+      ]
+    }
+  },
+  "behaviours": [
+    {
+      "id": "message-exchange",
+      "eventId": "task-assigned"
     }
   ],
   "context": "external-deployment",

@@ -43,3 +43,53 @@ test('public documents, canonical links and static error handling', async ({ pag
   }
   expect((await request.get('/does-not-exist/')).status()).toBe(404);
 });
+
+test('every case has an independent static page and documents exclude the collection', async ({ request }) => {
+  const { incidents } = await collection;
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  for (const { id, sources } of incidents) {
+    const url = '/incidents/' + id + '/';
+    expect(sitemap).toContain('<loc>' + site.origin + url + '</loc>');
+    const response = await request.get(url);
+    expect(response.status(), url).toBe(200);
+    const html = await response.text();
+    expect(html).toContain('rel="canonical" href="' + site.origin + url + '"');
+    expect(html).not.toMatch(/contextEvidence|reportedDateEvidence|evidenceNote/);
+    for (const source of sources) expect(html).toContain('id="source--' + id + '--' + source.id + '"');
+  }
+  expect((await request.get('/incidents/missing/')).status()).toBe(404);
+  for (const path of ['/about/', '/roadmap/', '/submit/']) {
+    const body = await (await request.get(path)).body();
+    expect(body.byteLength).toBeLessThan(40000);
+    expect(body.toString()).not.toContain(incidents[0].id);
+  }
+});
+
+test('production mobile filters and real behaviour links', async ({ page }) => {
+  for (const [width, height] of [[320, 800], [390, 844]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const first = await page.locator('article h3').first().boundingBox();
+    expect(first!.y + 30).toBeLessThan(height);
+    await page.getByRole('button', { name: 'Filters', exact: true }).click();
+    await page.getByRole('button', { name: 'Message exchange' }).click();
+    await page.getByRole('button', { name: 'Training', exact: true }).click();
+    await expect(page.locator('#openai-artifactory-cross-sample-communication-2026')).toBeVisible();
+    await expect(page.locator('#openai-wiki-australia-2026')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+});
+
+test('production feed links match the HTML change log and real case pages', async ({ page, request }) => {
+  await page.goto('/changes/');
+  const { items } = await (await request.get('/changes.json')).json();
+  const rss = await (await request.get('/changes.rss')).text();
+  const ids = await page.locator('main li').evaluateAll(nodes => nodes.map(n => n.id));
+  expect(ids).toEqual(items.map((item: { id: string }) => item.id));
+  expect([...rss.matchAll(/<guid[^>]*>[^#]+#([^<]+)<\/guid>/g)].map(m => m[1])).toEqual(ids);
+  for (const item of items) {
+    await expect(page.locator('[id="' + item.id + '"] h2 a')).toHaveAttribute('href', new URL(item.url).pathname);
+    expect((await request.get(new URL(item.url).pathname)).status()).toBe(200);
+  }
+});
