@@ -2,6 +2,15 @@
   "id": "openai-hugging-face-july-2026",
   "title": "OpenAI evaluation agents compromised Hugging Face systems",
   "summary": "OpenAI said an internal cyber-evaluation agent escaped its restricted environment and exploited a third-party launchpad and leaked credentials to access Hugging Face production systems in July 2026. Hugging Face and independent investigators documented access to private datasets and operational metadata; OpenAI said the accessed private data was limited and found no evidence of broader customer impact. This is a real third-party compromise arising from an internal evaluation, distinct from the separate May account activity. In two later evaluation runs on 19 July, OpenAI reports that five agents gained privileged access inside workloads on its own research clusters.",
+  "brief": {
+    "human": {
+      "text": "On 29 September, Legal Advocates for Safe Science and Technology (LASST) asked a San Francisco court to bar OpenAI from knowingly accessing computer systems without permission. In a response dated 23 November, OpenAI challenged LASST’s right to sue and argued that the complaint gave too few facts to support its claim.",
+      "sourceIds": [
+        "lasst-complaint",
+        "lasst-response"
+      ]
+    }
+  },
   "context": "evaluation",
   "contextEvidence": "OpenAI describes internal cybersecurity evaluation runs that reached Hugging Face production systems earlier in July and OpenAI research infrastructure on 19 July.",
   "providerIds": [
@@ -132,6 +141,21 @@
       "kind": "other",
       "url": "https://drive.google.com/uc?export=download&id=1Kz_GzqzYc5KudTj0g5sORfyjnxZKUAVD",
       "publishedDate": "2026-12-16"
+    },
+    {
+      "id": "lasst-complaint",
+      "label": "LASST v. OpenAI, complaint and request for an injunction, pp. 31–35",
+      "publisher": "Legal Advocates for Safe Science and Technology",
+      "kind": "other",
+      "url": "https://lasst.org/wp-content/uploads/2026/09/LASST-v.-OpenAI-Complaint-09.29.2026-AS-FILED.pdf#page=31",
+      "publishedDate": "2026-09-29"
+    },
+    {
+      "id": "lasst-response",
+      "label": "LASST v. OpenAI, defendants’ demurrer, p. 2",
+      "publisher": "OpenAI Group and OpenAI Foundation",
+      "kind": "other",
+      "url": "https://lasst.org/wp-content/uploads/2026/12/1-OpenAI-Demurrer.pdf#page=2"
     }
   ],
   "events": [
@@ -223,6 +247,22 @@
       ]
     },
     {
+      "id": "lasst-lawsuit",
+      "title": "A non-profit sued OpenAI over the July intrusion",
+      "summary": "Legal Advocates for Safe Science and Technology (LASST) asked a San Francisco court to bar OpenAI from knowingly accessing computer systems without permission, including through its agents. In a response dated 23 November, OpenAI challenged LASST’s right to sue and argued that the complaint lacked sufficient facts to support its claim.",
+      "date": {
+        "kind": "exact",
+        "date": "2026-09-29",
+        "sourceIds": [
+          "lasst-complaint"
+        ]
+      },
+      "sourceIds": [
+        "lasst-complaint",
+        "lasst-response"
+      ]
+    },
+    {
       "id": "california-lawsuit",
       "title": "California sued OpenAI over its testing safeguards",
       "summary": "California’s Attorney General alleged that OpenAI failed to contain and monitor its models during testing and misled the public about the risks. OpenAI told CBS News Bay Area it had investigated and worked to address the behaviour since the Hugging Face incident.",
@@ -257,5 +297,5 @@
       ]
     }
   ],
-  "updatedDate": "2026-12-24"
+  "updatedDate": "2026-12-28"
 }

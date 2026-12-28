@@ -1,18 +1,25 @@
+import { contexts, behaviours, type Behaviour } from '../content/facets';
 import type { Incident, IncidentDate, IncidentEvent, Provider, Source } from '../content/schema';
 
 export type Mode = 'incident' | 'reported';
 export type Order = 'asc' | 'desc';
 export const CONTEXT_LABELS = { 'external-deployment': 'External deployment', 'internal-deployment': 'Internal deployment', training: 'Training', evaluation: 'Evaluation', mixed: 'Mixed contexts', unknown: 'Unknown context' } as const;
-export type ViewState = { mode: Mode; order: Order; providerIds: string[]; year?: string; month?: string };
+export type ViewState = { mode: Mode; order: Order; providerIds: string[]; contexts?: Incident['context'][]; behaviours?: Behaviour[]; year?: string; month?: string };
 export type IncidentGroup = { id: 'dated' | 'unknown'; label: string | null; incidents: Incident[] };
 export type EventGroup = { id: 'dated' | 'unknown'; label: string | null; events: IncidentEvent[] };
 export type ReportEntry = { id: string; incident: Incident; source: Source };
 export type ReportGroup = { id: string; label: string; date: string | null; entries: ReportEntry[] };
 export type ReportMonthGroup = { id: string; month: string | null; label: string; sourceCount: number };
 
+function parseSelection<T extends string>(raw: string | null, valid: readonly T[]): T[] | null {
+  if (raw === null) return [];
+  const values = [...new Set(raw.split(','))].sort();
+  return values.every((value): value is T => valid.some(id => id === value)) ? values : null;
+}
+
 export function parseView(search: URLSearchParams, providers: Provider[]): { state: ViewState; error: string | null } {
   const initial: ViewState = { mode: 'incident', order: 'desc', providerIds: [] };
-  for (const key of ['mode', 'order', 'providers', 'year', 'month']) {
+  for (const key of ['mode', 'order', 'providers', 'year', 'month', 'context', 'behaviour']) {
     if (search.getAll(key).length > 1) return { state: initial, error: `Unrecognised filter: repeated ${key} parameter.` };
   }
   const mode = search.get('mode') ?? 'incident';
@@ -23,10 +30,15 @@ export function parseView(search: URLSearchParams, providers: Provider[]): { sta
   const ids = raw === null ? [] : raw.split(',');
   const allowed = new Set(providers.map((provider) => provider.id));
   if (ids.some((id) => !allowed.has(id))) return { state: { mode, order, providerIds: [] }, error: 'Unrecognised filter: one or more providers or evaluators are invalid.' };
-  if (search.has('q') || search.has('context')) {
+  if (search.has('q')) {
     return { state: initial, error: 'Search is not available in this timeline preview.' };
   }
   const state: ViewState = { mode, order, providerIds: [...new Set(ids)].sort() };
+  const settings = parseSelection(search.get('context'), contexts);
+  const actions = parseSelection(search.get('behaviour'), behaviours);
+  if (!settings || !actions) return { state: initial, error: 'Unrecognised filter: invalid context or behaviour.' };
+  if (settings.length) state.contexts = settings;
+  if (actions.length) state.behaviours = actions;
   const year = search.get('year');
   const month = search.get('month');
   if (year !== null) {
@@ -45,13 +57,39 @@ export function serializeView(state: ViewState): URLSearchParams {
   if (state.mode !== 'incident') search.set('mode', state.mode);
   if (state.order !== 'desc') search.set('order', state.order);
   if (state.providerIds.length) search.set('providers', [...new Set(state.providerIds)].sort().join(','));
+  if (state.contexts?.length) search.set('context', [...new Set(state.contexts)].sort().join(','));
+  if (state.behaviours?.length) search.set('behaviour', [...new Set(state.behaviours)].sort().join(','));
   if (state.year) search.set('year', state.year);
   if (state.month) search.set('month', state.month);
   return search;
 }
 
-export function toggleProvider(selected: string[], id: string): string[] {
+export function toggleProvider<T extends string>(selected: T[], id: T): T[] {
   return selected.includes(id) ? selected.filter((value) => value !== id) : [...selected, id].sort();
+}
+
+export function matchingParents(records: Incident[], view: ViewState): Incident[] {
+  return filterIncidents(records, view.providerIds).filter(i =>
+    (!view.contexts?.length || view.contexts.includes(i.context)) &&
+    (!view.behaviours?.length || i.behaviours?.some(b => view.behaviours?.includes(b.id)))
+  );
+}
+
+/** Only drop recognised timeline targets. Preserve document links and unrelated fragments. */
+export function hiddenTarget(hash: string, records: Incident[], view: ViewState): boolean {
+  if (!hash) return false;
+  const id = hash.slice(1);
+  const visible = filterTimelineDate(matchingParents(records, view), view.mode, view.year, view.month);
+  if (id.startsWith('group-report-date--')) return !groupReports(visible).some(g => 'group-' + g.id === id);
+  if (id === 'group-dated' || id === 'group-unknown') return !groupIncidents(visible).some(g => 'group-' + g.id === id);
+  const parts = id.split('--');
+  if (parts.length === 3 && ['report', 'source', 'event'].includes(parts[0])) {
+    const [kind, parent, item] = parts;
+    if ((kind === 'report') !== (view.mode === 'reported')) return true;
+    const record = visible.find(i => i.id === parent);
+    return !record || !(kind === 'event' ? record.events : record.sources).some(s => s.id === item);
+  }
+  return records.some(i => i.id === id) && (view.mode !== 'incident' || !visible.some(i => i.id === id));
 }
 
 export function filterIncidents(incidents: Incident[], providerIds: string[]): Incident[] {

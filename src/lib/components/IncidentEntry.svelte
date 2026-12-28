@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Incident, Provider } from '$lib/content/schema';
   import { formatDate, formatIncidentDate, CONTEXT_LABELS } from '$lib/timeline';
+  import { behaviourLabels } from '$lib/content/facets';
   import SourceList from './SourceList.svelte';
   import IncidentAttribution from './IncidentAttribution.svelte';
   import EventTimeline from './EventTimeline.svelte';
@@ -27,8 +28,13 @@
   <div class="content">
     <IncidentAttribution {incident} {providers} />
     <h3 id={`${incident.id}-title`}><a class="permalink" href={`#${incident.id}`}>{incident.title}</a></h3>
-    <p class="context-label">{CONTEXT_LABELS[incident.context]}</p>
+    <p class="context-label">{CONTEXT_LABELS[incident.context]}
+      {#each incident.behaviours ?? [] as tag}
+        · <a href={`#event--${incident.id}--${tag.eventId}`}>{behaviourLabels[tag.id]}</a>
+      {/each}
+    </p>
     <p class="summary">{incident.summary}</p>
+    <a class="case-link" href={`/incidents/${incident.id}/`}>View case<span class="sr-only"> — {incident.title}</span> <span aria-hidden="true">→</span></a>
     <EventTimeline {incident} />
     <SourceList sources={incident.sources} incidentId={incident.id} {demo} />
   </div>
@@ -38,6 +44,7 @@
 </article>
 
 <style>
+  .case-link { display: inline-block; font-size: 14px; margin-top: 10px; }
   .context-label { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--secondary); }
   article { position: relative; display: grid; grid-template-columns: 136px minmax(0, 1fr) 160px; gap: 0 48px; scroll-margin-top: 32px; }
   .primary-date { font-size: 18px; font-weight: 500; line-height: 1.4; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }

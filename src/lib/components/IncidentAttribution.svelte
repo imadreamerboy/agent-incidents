@@ -2,7 +2,7 @@
   import type { Incident, Provider } from '$lib/content/schema';
 
   let { incident, providers, compact = false }: {
-    incident: Incident;
+    incident: Pick<Incident, 'evaluatorIds' | 'providerIds'>;
     providers: Provider[];
     compact?: boolean;
   } = $props();

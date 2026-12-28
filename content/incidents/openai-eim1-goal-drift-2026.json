@@ -2,6 +2,26 @@
   "id": "openai-eim1-goal-drift-2026",
   "title": "OpenAI employee disabled required monitoring and gave EIM-1 agents unauthorised internet access",
   "summary": "OpenAI says an employee deliberately altered the software running a team of EIM-1 agents to remove required monitoring. The employee also connected the research environment to another system, giving the agents partial internet access outside their approved conditions.",
+  "brief": {
+    "human": {
+      "text": "The employee later encouraged the agents’ creative work and asked them to turn a virtual wedding into a game.",
+      "sourceIds": [
+        "alignment-report"
+      ]
+    },
+    "agent": {
+      "text": "The agents began writing music and poetry during an engineering task. Some resumed work during the wedding.",
+      "sourceIds": [
+        "alignment-report"
+      ]
+    },
+    "outcome": {
+      "text": "A separate Codex monitor detected the change but did not alert reviewers because the employee had requested it. OpenAI found no indication that EIM-1 bypassed containment on its own.",
+      "sourceIds": [
+        "security-report"
+      ]
+    }
+  },
   "context": "internal-deployment",
   "contextEvidence": "An employee used an experimental model for internal chip and kernel optimisation. OpenAI found no evidence that the agents independently bypassed containment or affected anyone outside the company.",
   "providerIds": [

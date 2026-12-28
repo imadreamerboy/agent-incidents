@@ -8,5 +8,6 @@
   { "id": "zhipu-ai", "name": "Zhipu AI" },
   { "id": "irregular", "name": "Irregular" },
   { "id": "trajectory-labs", "name": "Trajectory Labs" },
+  { "id": "metr", "name": "METR" },
   { "id": "unknown", "name": "Unknown provider" }
 ]

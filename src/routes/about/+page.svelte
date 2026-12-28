@@ -16,6 +16,9 @@
   <p>There are plenty of claims about agent behaviour. I focus on cases with supporting evidence that people can check, including reports from the labs themselves. Each entry links to its sources and makes clear which parts are reported observations and which are interpretations.</p>
   <p>Cases from training, evaluations and everyday use are labelled by their setting. The timeline keeps the date of an incident separate from the dates of reports about it.</p>
 
+  <p>Setting describes the task an agent was running. An evaluation can affect a live service and still count as an evaluation. A single case can include reports from several labs.</p>
+  <p>I’ve started tagging cases by behaviour. <a href="/?behaviour=message-exchange">Message exchange</a> means the cited evidence describes agents sending and receiving messages. Sharing a website alone doesn’t qualify. Many cases have yet to be tagged.</p>
+
   <h2>Who’s behind it</h2>
   <p>I’m <a href="https://jowimo.com/">Jonas</a>. I’ve come across a lot of interesting material while looking into agent behaviour, and this site grew out of that interest. It’s a hobby project that I run myself, with no external funding or organisation behind it. I aim to apply the same standards to every lab and follow the evidence as it develops.</p>
 

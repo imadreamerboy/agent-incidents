@@ -160,3 +160,17 @@ Follow [the accepted collection decisions](collection.md) for current membership
 Context is explicitly authored in every incident. A controlled evaluation that affects a live third-party service remains `evaluation`; impact on an external system does not establish external deployment. `mixed` is reserved for a report explicitly covering multiple contexts, such as simulated training and evaluation examples. `unknown` preserves gaps or unresolved alternatives rather than assigning a likely context.
 
 The initial classification follows the reviewed record prose. Wiki activity remains `unknown` because training versus evaluation is unresolved, even though the grouped Australian events have attributed research/training descriptions. RubyGems and the May Hugging Face activity have unspecified originating contexts. The 53 image uploads also remain `unknown`: “research agents” alone does not establish training, evaluation or deployment. These fields do not change inclusion, chronology or provider attribution.
+
+## Short case pages and behaviour filters
+
+Each incident has a static page at `/incidents/<id>/`. Existing timeline anchors remain stable. The optional `brief` object accepts `human`, `agent` and `outcome`. Include only supported details that add to the summary. Each line contains plain `text` and one or more local `sourceIds`. Keep qualifications in the visible text. The website omits editorial evidence fields from page data.
+
+An optional `behaviours` array maps each distinct label ID to an incident-local `eventId`. For `message-exchange`, cite an event documenting agents sending and receiving messages. Edits to a shared site alone are insufficient. Labels describe agent actions. A person disabling monitoring does not establish that the agent evaded it.
+
+The `context` and `behaviour` query keys accept comma-separated IDs. Selections within each group form a union. Each active group must match the incident. Date filters then select incidents or individual publications as before. Untagged incidents remain visible when the behaviour filter is clear.
+
+## Editorial changes
+
+Use `content/changes.json` for material additions, corrections and updates. Each entry has a stable slug `id`, editorial release day `changedOn`, `kind` (added, updated or corrected), `incidentId`, one factual `summary` and supporting local `sourceIds`. The editorial day cannot be later than the site date. A correction explains what changed and preserves the earlier entry.
+
+The HTML log, RSS and version 1 JSON feed share the same order, newest editorial day first and then ascending ID. JSON exposes an `items` array with the case title, absolute URL and supporting sources. RSS uses a stable change URL as its GUID and shows the editorial day in the description because the publication time is unknown. Recorded history begins on 24 December 2026.

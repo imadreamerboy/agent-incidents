@@ -1,0 +1,4 @@
+[
+  {"id":"example-one","changedOn":"2026-09-19","kind":"added","incidentId":"example-incident-a","summary":"A review of a test workspace.","sourceIds":["example-report"]},
+  {"id":"example-two","changedOn":"2026-11-20","kind":"corrected","incidentId":"example-incident-a","summary":"Corrected the title from <review> to “Tasks & reviews”.","sourceIds":["example-follow-up"]}
+]

@@ -1,3 +1,4 @@
+import { contexts, behaviours } from './facets';
 import { z } from 'zod';
 import { SOURCE_KINDS } from './source-kinds';
 
@@ -61,11 +62,19 @@ export const incidentEventSchema = z.strictObject({
   }
 });
 
+const briefLine = z.strictObject({ text, sourceIds });
+
 export const incidentSchema = z.strictObject({
   id: slug,
   title: text,
   summary: text,
-  context: z.enum(['external-deployment', 'internal-deployment', 'training', 'evaluation', 'mixed', 'unknown']),
+  context: z.enum(contexts),
+  behaviours: z.array(z.strictObject({ id: z.enum(behaviours), eventId: slug })).optional(),
+  brief: z.strictObject({
+    human: briefLine.optional(),
+    agent: briefLine.optional(),
+    outcome: briefLine.optional()
+  }).refine(value => Object.values(value).some(Boolean), 'Empty brief').optional(),
   contextEvidence: text.optional(),
   providerIds: z.array(slug).min(1).refine((ids) => new Set(ids).size === ids.length, 'Provider IDs must be unique'),
   evaluatorIds: z.array(slug).refine((ids) => new Set(ids).size === ids.length, 'Evaluator IDs must be unique').refine((ids) => !ids.includes('unknown'), 'Omit unknown evaluators instead of using the unknown provider sentinel').default([]),
@@ -95,6 +104,17 @@ export const incidentSchema = z.strictObject({
       });
     }
   });
+  const seen = new Set<string>();
+  incident.behaviours?.forEach(({ id, eventId }, index) => {
+    if (seen.has(id)) ctx.addIssue({ code: 'custom', path: ['behaviours', index, 'id'], message: 'Duplicate behaviour' });
+    if (!eventIds.has(eventId)) ctx.addIssue({ code: 'custom', path: ['behaviours', index, 'eventId'], message: 'Unknown supporting event' });
+    seen.add(id);
+  });
+  for (const [key, line] of Object.entries(incident.brief ?? {})) {
+    line?.sourceIds.forEach((id, index) => {
+      if (!sources.has(id)) ctx.addIssue({ code: 'custom', path: ['brief', key, 'sourceIds', index], message: 'Unknown brief source' });
+    });
+  }
   const report = sources.get(incident.reportedDateSourceId);
   if (!report) ctx.addIssue({ code: 'custom', path: ['reportedDateSourceId'], message: 'Must reference a source in this record' });
   else if (!report.publishedDate) ctx.addIssue({ code: 'custom', path: ['reportedDateSourceId'], message: 'The reporting source must have a supported publishedDate' });
