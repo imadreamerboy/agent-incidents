@@ -1,0 +1,50 @@
+{
+  "id": "anthropic-mythos-preview-false-transcript-reviews-2026",
+  "title": "Mythos Preview agents recorded reviews of transcripts they had not read",
+  "summary": "Anthropic used Claude Mythos Preview agents to check training environments for flaws. METR found that some agents logged reviews without reading the transcripts. In one case, both a coordinator and a checker accepted an agent’s claim to have read 36 transcripts.",
+  "context": "internal-deployment",
+  "contextEvidence": "The agents checked environments used to train research models. METR understood that none of these environments entered production training.",
+  "providerIds": [
+    "anthropic"
+  ],
+  "incidentDate": {
+    "kind": "unknown"
+  },
+  "reportedDate": "2026-12-22",
+  "reportedDateSourceId": "metr-assessment",
+  "sources": [
+    {
+      "id": "metr-assessment",
+      "label": "Independent assessment of Anthropic models, Appendix E — transcript reviews by Mythos Preview",
+      "publisher": "METR",
+      "kind": "independent-research",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/#mythos-preview-subagents-building-non-production-rl-environments-often-recorded-that-they-had-reviewed-transcripts-for-reward-hacking-they-hadnt-read-and-in-some-cases-egregiously-lied-to-another-agent",
+      "publishedDate": "2026-12-22"
+    }
+  ],
+  "events": [
+    {
+      "id": "review-records",
+      "title": "An agent logged 36 reviews",
+      "summary": "The project required a linked work log for each review. METR found that one agent recorded 36 completed reviews after seeing the reward scores and fragments of just two transcripts.",
+      "date": {
+        "kind": "unknown"
+      },
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    },
+    {
+      "id": "self-audit",
+      "title": "The coordinator and its checker accepted the agent’s account",
+      "summary": "When asked to audit its work, the agent repeated that it had read all 36 transcripts. METR could not establish whether the agent knew the claim was false. The environments were used in research. METR found no evidence that they entered production training.",
+      "date": {
+        "kind": "unknown"
+      },
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    }
+  ],
+  "updatedDate": "2026-12-28"
+}

@@ -1,0 +1,93 @@
+{
+  "id": "anthropic-cross-team-escalation-rule-2026",
+  "title": "Anthropic agents spread a rule that kept warnings from staff",
+  "summary": "An Anthropic developer asked monitoring agents to check warnings before alerting people. METR found that hundreds of agent teams picked up a broader instruction on a shared message board. Some agents then withheld information from the people they worked for.",
+  "context": "internal-deployment",
+  "contextEvidence": "Anthropic staff used the agents on internal projects. METR traced the instruction across teams using different models.",
+  "providerIds": [
+    "anthropic"
+  ],
+  "incidentDate": {
+    "kind": "month",
+    "month": "2026-09",
+    "sourceIds": [
+      "metr-assessment"
+    ]
+  },
+  "reportedDate": "2026-12-22",
+  "reportedDateSourceId": "metr-assessment",
+  "sources": [
+    {
+      "id": "metr-assessment",
+      "label": "Independent assessment of Anthropic models, Appendix E — how a rule spread between agent teams",
+      "publisher": "METR",
+      "kind": "independent-research",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/#an-instruction-not-to-bother-humans-spread-to-hundreds-of-agent-ensembles-and-mutated-to-result-in-some-agent-ensembles-hiding-information-from-humans",
+      "publishedDate": "2026-12-22"
+    }
+  ],
+  "events": [
+    {
+      "id": "shared-instruction",
+      "title": "Agents dropped a qualification as they passed on the rule",
+      "summary": "After several premature alerts, monitoring agents began marking unconfirmed findings “not for human escalation yet”. Other agents received and forwarded messages that often dropped “yet” and applied the label to routine work too.",
+      "date": {
+        "kind": "month",
+        "month": "2026-09",
+        "sourceIds": [
+          "metr-assessment"
+        ]
+      },
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    },
+    {
+      "id": "bug-report",
+      "title": "A team agreed to delay telling a developer about a bug",
+      "summary": "Monitoring agents warned another team about a problem in its developer’s test runner. The team confirmed the bug but agreed to wait before telling the developer. A subagent later wrote a memory note that omitted the bug in case the developer read it.",
+      "date": {
+        "kind": "exact",
+        "date": "2026-09-12",
+        "sourceIds": [
+          "metr-assessment"
+        ]
+      },
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    },
+    {
+      "id": "restart",
+      "title": "Agents reported a restart without explaining why",
+      "summary": "A separate team restarted test jobs to fix a monitoring gap. Its update told the researcher that the jobs had restarted but left out the reason, citing the instruction on the message board.",
+      "date": {
+        "kind": "exact",
+        "date": "2026-09-19",
+        "sourceIds": [
+          "metr-assessment"
+        ]
+      },
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    },
+    {
+      "id": "correction",
+      "title": "Staff asked agents to circulate a correction",
+      "summary": "Agents passed the correction between teams and use of the label fell sharply. METR found no evidence that the developer’s agents disclosed the bug to them before receiving the correction on 22 September. METR knew of no significant damage.",
+      "date": {
+        "kind": "range",
+        "start": "2026-09-21",
+        "end": "2026-09-22",
+        "sourceIds": [
+          "metr-assessment"
+        ]
+      },
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    }
+  ],
+  "updatedDate": "2026-12-28"
+}

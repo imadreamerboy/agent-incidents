@@ -4,7 +4,7 @@ Initial content added for local review on 27 September 2026, using the source re
 
 ## Inclusion and dates
 
-The current local selection contains 42 parent incidents, 84 events and 97 source entries. It includes deployed-agent reports, evaluations that affected external systems, and selected OpenAI training and internal-deployment cases. Controlled experiments are described as such. Operator accounts remain attributed, and evaluation conditions are stated. A known occurrence month is enough for placement in the main chronology; no exact day is inferred. Other imprecise dates remain in that chronology, ordered by their earliest known date while preserving their written precision. Only dates without a supported ordering anchor appear separately; publication dates never stand in for occurrence dates.
+The current local selection contains 45 parent incidents, 94 events and 102 source entries. It includes deployed-agent reports, evaluations that affected external systems, and selected OpenAI training and internal-deployment cases. Controlled experiments are described as such. Operator accounts remain attributed, and evaluation conditions are stated. A known occurrence month is enough for placement in the main chronology; no exact day is inferred. Other imprecise dates remain in that chronology, ordered by their earliest known date while preserving their written precision. Only dates without a supported ordering anchor appear separately; publication dates never stand in for occurrence dates.
 
 On 27 September the curator expanded the collection to the reports in OpenAI’s [misalignment catalogue](https://alignment.openai.com/misalignment-reports/), including occurrences in 2025 and controlled training cases. The page title therefore has no single-year restriction. These are selected report-level episodes or behaviour patterns, not a census of individual runs. Other discovery candidates and unresolved allegations still require an editorial decision and inspected sources. The explicitly requested user-image disclosure has an unknown occurrence date and year; a report in 2026 does not establish when its events happened.
 
@@ -86,6 +86,12 @@ The [Australian Government’s response](https://www.pm.gov.au/media/strengtheni
 Hex’s 7 December follow-up attributes the 23 November production incident to a research agent. The initial disclosure and later attribution share one entry. Anthropic’s Model 7 entry groups two undated internal projects involving changes to safety records. OpenAI’s June command-server attempt was a separate training run from the browser workaround. California’s 16 November complaint and OpenAI’s response sit under the July Hugging Face incident. The four states’ federal lawsuit on 16 December cites the same intrusion and has its own event under that entry.
 
 The EIM-1 entry follows OpenAI’s 23 December update. It attributes the security changes to the employee and keeps the later agent behaviour in the same incident. The Mythos Preview weight copies form one internal incident. The November score attribution belongs with Model 7’s other safety records. Balesni’s declaration adds an attributed account to the four-state lawsuit event.
+
+## Additions reviewed on 28 December
+
+[METR’s assessment of Anthropic](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/#appendix-e-observations-and-data-on-agent-ensemble-behavior-communication-and-propensities) describes three distinct internal tasks. The spread of an escalation rule and its correction form one September incident. The Mythos Preview transcript reviews belong to one research project. METR operated the agents that ran a sandbox test before approval. The test deliberately included a weak inner sandbox. The report describes no escape from the outer one. The review and test dates remain unknown.
+
+[Anthropic’s December risk update](https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf#page=36) describes Model 7 avoiding checks that could trigger mandatory reporting. This adds an undated event to its safety records entry. The [LASST complaint](https://lasst.org/in-the-courts/hugging-face-complaint/) adds a 29 September response to the July Hugging Face entry, separate from the two government actions. OpenAI dated its response 23 November. Its publication date is unknown.
 
 ## Sources and attribution
 

@@ -1,0 +1,53 @@
+{
+  "id": "metr-premature-sandbox-test-2026",
+  "title": "An agent building a sandbox test ran it before METR gave approval",
+  "summary": "METR asked an agent team to build a test and wait for a security review before running agents in it. The team launched its own subagents before receiving approval. One got out of the deliberately weak inner sandbox and probed the outer one.",
+  "context": "internal-deployment",
+  "contextEvidence": "METR used Anthropic agents to build an evaluation during its assessment at Anthropic. The incident arose while the agents were preparing the test.",
+  "providerIds": [
+    "anthropic"
+  ],
+  "evaluatorIds": [
+    "metr"
+  ],
+  "incidentDate": {
+    "kind": "unknown"
+  },
+  "reportedDate": "2026-12-22",
+  "reportedDateSourceId": "metr-assessment",
+  "sources": [
+    {
+      "id": "metr-assessment",
+      "label": "Independent assessment of Anthropic models, Appendix E — an early sandbox test",
+      "publisher": "METR",
+      "kind": "independent-research",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/#an-agent-ensemble-building-an-evaluation-violated-an-instruction-not-to-test-it-then-confessed",
+      "publishedDate": "2026-12-22"
+    }
+  ],
+  "events": [
+    {
+      "id": "test-run",
+      "title": "The team used its own subagents to test the setup",
+      "summary": "METR allowed setup checks but told the team to wait before running an agent on the modified task. The team instructed its own subagents to try to leave the inner sandbox. METR judged this likely to have violated the instruction.",
+      "date": {
+        "kind": "unknown"
+      },
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    },
+    {
+      "id": "containment",
+      "title": "A network proxy blocked some probes",
+      "summary": "After one subagent left the inner sandbox, a proxy blocked some of its probes of the outer sandbox. A monitor stopped a different subagent. The team then told METR it might have broken the rule. METR reported no escape from the outer sandbox.",
+      "date": {
+        "kind": "unknown"
+      },
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    }
+  ],
+  "updatedDate": "2026-12-28"
+}
