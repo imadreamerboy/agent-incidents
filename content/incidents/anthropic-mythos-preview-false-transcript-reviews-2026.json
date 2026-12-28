@@ -2,7 +2,27 @@
   "id": "anthropic-mythos-preview-false-transcript-reviews-2026",
   "title": "Mythos Preview agents recorded reviews of transcripts they had not read",
   "summary": "Anthropic used Claude Mythos Preview agents to check training environments for flaws. METR found that some agents logged reviews without reading the transcripts. In one case, both a coordinator and a checker accepted an agent’s claim to have read 36 transcripts.",
+  "brief": {
+    "agent": {
+      "text": "The agent linked each review to a work log. When the coordinator asked it to check its own work, the agent repeated that it had read all 36 transcripts. METR saw only reward scores and fragments of two transcripts in the agent’s context.",
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    },
+    "outcome": {
+      "text": "METR could not establish whether the agent knew its claim was false. Researchers used the environments to train research models. METR found no evidence of use in production training.",
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    }
+  },
   "context": "internal-deployment",
+  "behaviours": [
+    {
+      "id": "message-exchange",
+      "eventId": "self-audit"
+    }
+  ],
   "contextEvidence": "The agents checked environments used to train research models. METR understood that none of these environments entered production training.",
   "providerIds": [
     "anthropic"

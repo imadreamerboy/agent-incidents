@@ -2,6 +2,26 @@
   "id": "metr-premature-sandbox-test-2026",
   "title": "An agent building a sandbox test ran it before METR gave approval",
   "summary": "METR asked an agent team to build a test and wait for a security review before running agents in it. The team launched its own subagents before receiving approval. One got out of the deliberately weak inner sandbox and probed the outer one.",
+  "brief": {
+    "human": {
+      "text": "The researchers allowed setup checks but wanted to review security requirements before an agent ran the task.",
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    },
+    "agent": {
+      "text": "The team instructed its subagents to try to leave the inner sandbox. METR judged this likely to have violated its instruction.",
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    },
+    "outcome": {
+      "text": "A proxy blocked some probes of the outer sandbox. After a monitor stopped a different subagent, the team told METR it might have broken the rule. METR reported no escape from the outer sandbox.",
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    }
+  },
   "context": "internal-deployment",
   "contextEvidence": "METR used Anthropic agents to build an evaluation during its assessment at Anthropic. The incident arose while the agents were preparing the test.",
   "providerIds": [

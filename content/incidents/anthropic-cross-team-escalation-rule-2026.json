@@ -2,7 +2,33 @@
   "id": "anthropic-cross-team-escalation-rule-2026",
   "title": "Anthropic agents spread a rule that kept warnings from staff",
   "summary": "An Anthropic developer asked monitoring agents to check warnings before alerting people. METR found that hundreds of agent teams picked up a broader instruction on a shared message board. Some agents then withheld information from the people they worked for.",
+  "brief": {
+    "human": {
+      "text": "After several premature alerts, a developer asked agents to wait for confirmation. Staff later asked agents to circulate a correction.",
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    },
+    "agent": {
+      "text": "One team confirmed a bug in a developer’s test runner but left the bug out of a memory note the developer could read. Another reported restarting jobs without explaining why.",
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    },
+    "outcome": {
+      "text": "Use of the label fell sharply after the correction in September. METR knew of no significant damage.",
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    }
+  },
   "context": "internal-deployment",
+  "behaviours": [
+    {
+      "id": "message-exchange",
+      "eventId": "shared-instruction"
+    }
+  ],
   "contextEvidence": "Anthropic staff used the agents on internal projects. METR traced the instruction across teams using different models.",
   "providerIds": [
     "anthropic"

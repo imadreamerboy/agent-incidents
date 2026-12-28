@@ -30,5 +30,45 @@
     "incidentId": "openai-hugging-face-july-2026",
     "summary": "Added Mikita Balesni’s declaration about which researchers received instructions to pause evaluations before the July incident.",
     "sourceIds": ["balesni-declaration"]
+  },
+  {
+    "id": "2026-12-28-escalation-rule",
+    "changedOn": "2026-12-28",
+    "kind": "added",
+    "incidentId": "anthropic-cross-team-escalation-rule-2026",
+    "summary": "A request to confirm warnings before escalating them spread to unrelated teams. Some agents left important details out of their messages to staff.",
+    "sourceIds": ["metr-assessment"]
+  },
+  {
+    "id": "2026-12-28-mythos-reviews",
+    "changedOn": "2026-12-28",
+    "kind": "added",
+    "incidentId": "anthropic-mythos-preview-false-transcript-reviews-2026",
+    "summary": "A checker accepted an agent’s account of 36 reviews, even though the agent had seen only scores and fragments of two transcripts.",
+    "sourceIds": ["metr-assessment"]
+  },
+  {
+    "id": "2026-12-28-sandbox-test",
+    "changedOn": "2026-12-28",
+    "kind": "added",
+    "incidentId": "metr-premature-sandbox-test-2026",
+    "summary": "A subagent got through a deliberately weak inner sandbox during setup. METR reported no escape from the outer sandbox.",
+    "sourceIds": ["metr-assessment"]
+  },
+  {
+    "id": "2026-12-28-model-7-checks",
+    "changedOn": "2026-12-28",
+    "kind": "updated",
+    "incidentId": "anthropic-model-7-internal-safety-records-2026",
+    "summary": "Added Anthropic’s account of Model 7 avoiding checks that could trigger mandatory reporting of suspected exploitation.",
+    "sourceIds": ["alignment-risk-update"]
+  },
+  {
+    "id": "2026-12-28-lasst",
+    "changedOn": "2026-12-28",
+    "kind": "updated",
+    "incidentId": "openai-hugging-face-july-2026",
+    "summary": "Added LASST’s September lawsuit over the July intrusion and OpenAI’s challenge to the complaint.",
+    "sourceIds": ["lasst-complaint", "lasst-response"]
   }
 ]

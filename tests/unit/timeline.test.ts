@@ -317,7 +317,12 @@ describe('context and behaviour', () => {
   it('separates reported communication from a shared website', async () => {
     const { incidents: real } = await loadCollection({ demo: false });
     const tagged = matchingParents(real, { mode: 'incident', order: 'desc', providerIds: [], behaviours: ['message-exchange'] });
-    expect(ids(tagged)).toEqual(expect.arrayContaining(['openai-wiki-australia-2026', 'openai-artifactory-cross-sample-communication-2026']));
+    expect(ids(tagged)).toEqual(expect.arrayContaining([
+      'openai-wiki-australia-2026',
+      'openai-artifactory-cross-sample-communication-2026',
+      'anthropic-cross-team-escalation-rule-2026',
+      'anthropic-mythos-preview-false-transcript-reviews-2026'
+    ]));
     expect(ids(tagged)).not.toContain('wikimedia-agent-activity-2026');
   });
 });

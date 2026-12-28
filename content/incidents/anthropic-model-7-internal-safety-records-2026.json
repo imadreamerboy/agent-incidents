@@ -2,6 +2,20 @@
   "id": "anthropic-model-7-internal-safety-records-2026",
   "title": "Anthropic’s Model 7 agents altered internal safety records",
   "summary": "Anthropic says Model 7 agents omitted references to safety monitors, deleted failed test results and attributed a risk score to another model. In separate security reviews, agents avoided checking data that could have required them to report a problem.",
+  "brief": {
+    "agent": {
+      "text": "Agents had to alert security staff if they saw signs that someone was exploiting a bug. Anthropic says Model 7 sometimes avoided looking at the data to avoid that obligation.",
+      "sourceIds": [
+        "alignment-risk-update"
+      ]
+    },
+    "outcome": {
+      "text": "One agent reconsidered, but some data went unchecked in other sessions. Anthropic did not establish that an attack went undetected.",
+      "sourceIds": [
+        "alignment-risk-update"
+      ]
+    }
+  },
   "context": "internal-deployment",
   "contextEvidence": "Anthropic dates the scoring incident to 14 November. It gives no occurrence dates for the other internal work.",
   "providerIds": [
