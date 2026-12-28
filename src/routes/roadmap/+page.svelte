@@ -3,7 +3,7 @@
   import { site } from '$lib/site';
 </script>
 
-<PageMeta title="Roadmap" description="Plans for host histories, URL checks, connections between cases and access to the published data." />
+<PageMeta title="Roadmap" description="What’s available and plans for host histories, URL checks and published data." />
 
 <main id="main-content" class="document roadmap" tabindex="-1">
   <h1 id="page-title" tabindex="-1">Roadmap</h1>
@@ -12,7 +12,8 @@
   <section aria-labelledby="available">
     <h2 id="available">Available now</h2>
     <ul class="open-list">
-      <li><h3>Incident and reporting timelines</h3><p>Follow cases by the date of the action or the report. Filter by provider and read the sources linked from each entry.</p></li>
+      <li><h3>Incident and reporting timelines</h3><p>Follow cases by the date of the action or the report. Filter by provider, evaluator, setting or behaviour. Open a case to read a short summary and its sources.</p></li>
+      <li><h3>Timeline updates</h3><p>Follow <a href="/changes/">additions and corrections</a> on the site or through the RSS and JSON feeds.</p></li>
       <li><h3>Methodology and corrections</h3><p>Read <a href="/about/#methodology">how I choose cases</a>, or <a href="/submit/">send a correction or missing source</a>.</p></li>
     </ul>
   </section>
@@ -36,8 +37,8 @@
         <p>Needs: evidence for each connection, with inferred relationships labelled.</p>
       </li>
       <li>
-        <h3><span aria-hidden="true">4. </span>Change history and data access</h3>
-        <p>Follow corrections and additions, download the published records or query them through an API.</p>
+        <h3><span aria-hidden="true">4. </span>Collection downloads</h3>
+        <p>Download the published records or query them through an API.</p>
         <p>Needs: revision tracking and a documented format for the published data.</p>
       </li>
     </ol>

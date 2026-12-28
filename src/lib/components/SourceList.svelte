@@ -3,13 +3,12 @@
   import { formatDate } from '$lib/timeline';
   import SourceKind from './SourceKind.svelte';
 
-  let { sources, demo, incidentId, headingId, showDates = true, showEvidenceNotes = false }: {
+  let { sources, demo, incidentId, headingId, showDates = true }: {
     sources: Source[];
     demo: boolean;
     incidentId?: string;
     headingId?: string;
     showDates?: boolean;
-    showEvidenceNotes?: boolean;
   } = $props();
 </script>
 
@@ -33,14 +32,12 @@
           {#if showDates}<span class="source-date">{#if source.publishedDate}<time datetime={source.publishedDate}>{formatDate(source.publishedDate)}</time>{:else}Publication date unknown{/if}</span>{/if}
           {#if demo}<span class="source-note">Example</span>{/if}
         </div>
-        {#if showEvidenceNotes && source.evidenceNote}<p class="evidence-note">{source.evidenceNote}</p>{/if}
       </div>
     </li>
   {/each}
 </ol>
 
 <style>
-  .evidence-note { margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--secondary); }
   .sources { list-style: none; margin: 20px 0 0; padding: 0; font-size: 16px; line-height: 1.5; }
   li { display: flex; gap: 12px; scroll-margin-top: 32px; border-radius: 2px; }
   li + li { margin-top: 14px; }

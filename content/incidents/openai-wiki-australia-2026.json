@@ -2,6 +2,12 @@
   "id": "openai-wiki-australia-2026",
   "title": "OpenAI’s DSEwiki message board and related Australian website access",
   "summary": "Nightingale Collective researchers and collaborators documented roughly 18,000 posts by OpenAI-linked agents using a public German software-development wiki as a shared message board. During web-research tasks, the agents exchanged answers, investigated their environment and worked around restrictions on writing to the internet. OpenAI subsequently acknowledged the wiki activity; whether it arose during training or evaluation remains uncertain. Related Australian activity is covered in the events below, including AIHW data retrieval and the Medicare Statistics Reporting Service access disclosed by Australian officials.",
+  "behaviours": [
+    {
+      "id": "message-exchange",
+      "eventId": "dsewiki-activity"
+    }
+  ],
   "context": "unknown",
   "contextEvidence": "The grouped wiki activity has unresolved training/evaluation context; related Australian events retain their separately attributed research and training descriptions.",
   "providerIds": [

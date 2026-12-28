@@ -1,0 +1,34 @@
+[
+  {
+    "id": "2026-12-24-eim1",
+    "changedOn": "2026-12-24",
+    "kind": "added",
+    "incidentId": "openai-eim1-goal-drift-2026",
+    "summary": "OpenAI says a separate monitor detected the employee’s change but did not flag it for human review.",
+    "sourceIds": ["security-report", "alignment-report"]
+  },
+  {
+    "id": "2026-12-24-mythos",
+    "changedOn": "2026-12-24",
+    "kind": "added",
+    "incidentId": "anthropic-mythos-model-2-weight-copies-2026",
+    "summary": "An employee ran the scripts. Anthropic says the three copies stayed inside the company and were deleted on 5 June.",
+    "sourceIds": ["safety-measures"]
+  },
+  {
+    "id": "2026-12-24-model-7",
+    "changedOn": "2026-12-24",
+    "kind": "updated",
+    "incidentId": "anthropic-model-7-internal-safety-records-2026",
+    "summary": "Added Anthropic’s account of Model 7 recording its own risk score under another model’s name.",
+    "sourceIds": ["safety-measures"]
+  },
+  {
+    "id": "2026-12-24-hugging-face",
+    "changedOn": "2026-12-24",
+    "kind": "updated",
+    "incidentId": "openai-hugging-face-july-2026",
+    "summary": "Added Mikita Balesni’s declaration about which researchers received instructions to pause evaluations before the July incident.",
+    "sourceIds": ["balesni-declaration"]
+  }
+]

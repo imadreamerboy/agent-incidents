@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Incident, IncidentEvent, Provider } from '../../src/lib/content/schema';
 import { loadCollection } from '../../src/lib/server/content';
-import { chronologyDate, dateHistogram, filterTimelineDate, filterIncidents, formatDate, formatIncidentDate, groupIncidents, groupReports, groupReportMonths, groupEvents, parseView, serializeView, toggleProvider } from '../../src/lib/timeline';
+import { matchingParents, hiddenTarget, chronologyDate, dateHistogram, filterTimelineDate, filterIncidents, formatDate, formatIncidentDate, groupIncidents, groupReports, groupReportMonths, groupEvents, parseView, serializeView, toggleProvider } from '../../src/lib/timeline';
 
 let incidents: Incident[];
 let providers: Provider[];
@@ -294,7 +294,30 @@ describe('events within an incident', () => {
 
 
 describe('unavailable discovery features', () => {
-  it.each(['q=scope', 'q=', 'context=evaluation', 'context=', 'q=one&q=two'])('rejects unsupported search state %s without showing misleading results', (query) => {
+  it.each(['q=scope', 'q=', 'q=one&q=two'])('rejects unsupported search state %s without showing misleading results', (query) => {
     expect(parseView(new URLSearchParams(query), providers).error).toBe('Search is not available in this timeline preview.');
+  });
+});
+
+describe('context and behaviour', () => {
+  it.each(['context=', 'context=external', 'context=training&context=mixed', 'behaviour=', 'behaviour=other'])('rejects %s', query => {
+    expect(parseView(new URLSearchParams(query), providers).error).toMatch(/invalid|repeated/);
+  });
+  it('unions settings before intersecting with behaviours and providers', () => {
+    const { state } = parseView(new URLSearchParams('context=external-deployment,evaluation,evaluation&behaviour=message-exchange'), providers);
+    expect(serializeView(state).get('context')).toBe('evaluation,external-deployment');
+    expect(parseView(serializeView(state), providers).state).toEqual(state);
+    expect(ids(matchingParents(incidents, state))).toEqual(['example-incident-a']);
+    expect(matchingParents(incidents, { ...state, providerIds: ['example-lab-b'] })).toHaveLength(0);
+    expect(matchingParents(incidents, { ...state, behaviours: [] })).toHaveLength(7);
+    expect(hiddenTarget('#main-content', incidents, state)).toBe(false);
+    expect(hiddenTarget('#example-incident-b', incidents, state)).toBe(true);
+    expect(hiddenTarget('#event--example-incident-a--task-assigned', incidents, state)).toBe(false);
+  });
+  it('separates reported communication from a shared website', async () => {
+    const { incidents: real } = await loadCollection({ demo: false });
+    const tagged = matchingParents(real, { mode: 'incident', order: 'desc', providerIds: [], behaviours: ['message-exchange'] });
+    expect(ids(tagged)).toEqual(expect.arrayContaining(['openai-wiki-australia-2026', 'openai-artifactory-cross-sample-communication-2026']));
+    expect(ids(tagged)).not.toContain('wikimedia-agent-activity-2026');
   });
 });

@@ -239,6 +239,7 @@ for (const width of [1440, 1024, 768, 390, 320]) {
     const multi = page.locator('#example-multiple-providers');
     await expect(multi.locator('.sources li')).toHaveCount(3);
     await expect(multi.locator('h3')).toBeVisible();
+    if (width < 640) await page.getByRole('button', { name: 'Filters', exact: true }).click();
     const controls = await page.locator('.providers button').evaluateAll((elements) => elements.map((element) => ({ width: element.getBoundingClientRect().width, height: element.getBoundingClientRect().height })));
     expect(controls.every((box) => box.width >= 44 && box.height >= 44)).toBe(true);
     await page.screenshot({ path: `output/playwright/${testInfo.project.name}/timeline-${width}.png`, fullPage: true });
@@ -313,4 +314,25 @@ test('imprecise and unknown events retain their evidence precision', async ({ pa
     const target = await link.getAttribute('href');
     await expect(page.locator(target!)).toHaveCount(1);
   }
+});
+
+test('filtered fragments follow visible targets without breaking history', async ({ page }) => {
+  for (const id of ['example-incident-a', 'event--example-incident-a--task-assigned', 'source--example-incident-a--example-report', 'report--example-incident-a--example-report']) {
+    const path = id.startsWith('report--') ? '/?mode=reported' : '/';
+    await page.goto(path + '#' + id);
+    await expect(page.locator('#' + id)).toBeVisible();
+    await page.getByRole('button', { name: 'Example lab B', exact: true }).click();
+    await expect(page.locator('#' + id)).toHaveCount(0);
+    expect(new URL(page.url()).hash).toBe('');
+    await page.goBack();
+    await expect(page.locator('#' + id)).toBeVisible();
+    await page.goForward();
+    await expect(page.locator('#' + id)).toHaveCount(0);
+    await page.goto(page.url() + '#' + id);
+    await page.reload();
+    await expect(page).not.toHaveURL(/#/);
+  }
+  await page.goto('/#example-incident-a');
+  await page.getByRole('button', { name: 'Example lab A', exact: true }).click();
+  await expect(page).toHaveURL(/#example-incident-a$/);
 });

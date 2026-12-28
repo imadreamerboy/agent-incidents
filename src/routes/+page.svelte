@@ -3,10 +3,10 @@
   import { page } from '$app/state';
   import { afterNavigate, pushState, replaceState } from '$app/navigation';
   import type { Incident, Provider } from '$lib/content/schema';
-  import { dateHistogram, filterTimelineDate, filterIncidents, formatIncidentDate, groupIncidents, groupReportMonths, parseView, serializeView, toggleProvider, type ViewState } from '$lib/timeline';
+  import { dateHistogram, filterTimelineDate, matchingParents, hiddenTarget, formatIncidentDate, groupIncidents, groupReportMonths, parseView, serializeView, type ViewState } from '$lib/timeline';
   import DateHistogram from '$lib/components/DateHistogram.svelte';
   import ChronologyControl from '$lib/components/ChronologyControl.svelte';
-  import ProviderFilters from '$lib/components/ProviderFilters.svelte';
+  import FilterPanel from '$lib/components/FilterPanel.svelte';
   import Timeline from '$lib/components/Timeline.svelte';
   import ReportTimeline from '$lib/components/ReportTimeline.svelte';
   import PageMeta from '$lib/components/PageMeta.svelte';
@@ -20,9 +20,9 @@
   let parsed = $derived(currentUrl ? parseView(new URL(currentUrl).searchParams, data.providers) : { state: defaultState, error: null });
   let view = $derived(parsed.state);
   let viewError = $derived(parsed.error);
-  let providerIncidents = $derived(viewError ? [] : filterIncidents(data.incidents, view.providerIds));
-  let counts = $derived(dateHistogram(providerIncidents, view.mode));
-  let incidents = $derived(filterTimelineDate(providerIncidents, view.mode, view.year, view.month));
+  let matched = $derived(viewError ? [] : matchingParents(data.incidents, view));
+  let counts = $derived(dateHistogram(matched, view.mode));
+  let incidents = $derived(filterTimelineDate(matched, view.mode, view.year, view.month));
   let jumpItems = $derived(view.mode === 'reported'
     ? groupReportMonths(incidents, view.order).map((group) => ({
         id: group.id, label: group.label, date: `${group.sourceCount} ${group.sourceCount === 1 ? 'source' : 'sources'}`
@@ -31,7 +31,7 @@
         id: incident.id, label: incident.title, date: group.label ?? formatIncidentDate(incident.incidentDate)
       }))));
   let noun = $derived(data.demo ? 'examples' : 'incidents');
-  let filtered = $derived(!!view.providerIds.length || !!view.year);
+  let filtered = $derived(!!view.providerIds.length || !!view.contexts?.length || !!view.behaviours?.length || !!view.year);
   let incidentCount = $derived(filtered ? `${incidents.length} of ${data.incidents.length} ${noun}` : `${incidents.length} ${incidents.length === 1 ? (data.demo ? 'example' : 'incident') : noun}`);
   let sourceCount = $derived(incidents.reduce((total, incident) => total + incident.sources.length, 0));
   let totalSources = $derived(data.incidents.reduce((total, incident) => total + incident.sources.length, 0));
@@ -50,7 +50,9 @@
     url.searchParams.delete('month');
     url.searchParams.delete('q');
     url.searchParams.delete('context');
+    url.searchParams.delete('behaviour');
     for (const [key, value] of serializeView(next)) url.searchParams.set(key, value);
+    if (hiddenTarget(url.hash, data.incidents, next)) url.hash = '';
     return url;
   }
 
@@ -141,7 +143,7 @@
   <header>
     <h1 id="page-title" tabindex="-1">Agent incidents</h1>
     <p class="intro">Published reports describe AI agents leaking credentials, bypassing access restrictions and exchanging messages on public websites. This timeline brings those cases together, with their sources, dates and open questions.</p>
-    <p class="intro-links"><a href="/about/#methodology">How the collection works</a><a href="/roadmap/">What’s next</a></p>
+    <p class="intro-links"><a href="/about/#methodology">How the collection works</a><a href="/changes/">What’s new</a></p>
   </header>
 
   <div class="controls">
@@ -165,8 +167,8 @@
     <DateHistogram {counts} year={view.year} month={view.month} mode={view.mode} disabled={!mounted || !!viewError}
       onchange={(year, month) => changeView({ ...view, year, month })} />
     <div class="filter-row">
-      <ProviderFilters providers={visibleProviders} {evaluatorOnlyIds} selected={view.providerIds} disabled={!mounted || !!viewError} ontoggle={(id) => changeView({ ...view, providerIds: toggleProvider(view.providerIds, id) })} onreset={() => changeView({ ...view, providerIds: [] })} />
-      {#if !viewError}<span class="result-count" aria-hidden="true">{count}</span>{/if}
+      <FilterPanel providers={visibleProviders} {evaluatorOnlyIds} {view} count={viewError ? '' : count}
+        disabled={!mounted || !!viewError} onchange={changeView} />
     </div>
 
     <noscript><p class="no-script">Filtering and chronology controls need JavaScript. The full timeline is shown below in incident-date order.</p></noscript>
@@ -191,7 +193,7 @@
     {:else if incidents.length === 0}
       <section class="empty-state" aria-labelledby="no-matches">
         <h2 id="no-matches">No {noun} match the selected filters.</h2>
-        <button class="text-button" type="button" onclick={() => changeView({ ...view, providerIds: [], year: undefined, month: undefined })}>Reset filters</button>
+        <button class="text-button" type="button" onclick={() => changeView({ ...view, providerIds: [], contexts: [], behaviours: [], year: undefined, month: undefined })}>Reset filters</button>
       </section>
     {:else}
       {#if view.mode === 'reported'}
@@ -219,8 +221,7 @@
   @media (hover: hover) {
     .order-control:hover:not(:disabled) { background: var(--hover); }
   }
-  .filter-row { display: flex; gap: 12px 20px; align-items: center; justify-content: space-between; margin-top: 12px; }
-  .result-count { font-size: 14px; line-height: 1.45; color: var(--secondary); flex-shrink: 0; font-variant-numeric: tabular-nums; }
+  .filter-row { margin-top: 8px; }
   .empty-state { margin-top: 40px; border-top: 1px solid var(--rule); padding: 48px 0 64px; max-width: 760px; }
   .empty-state h2 { margin: 0; font-size: 32px; font-weight: 650; letter-spacing: -0.035em; line-height: 1.2; }
   .empty-state p { margin: 16px 0 0; max-width: 57ch; font-size: 17px; line-height: 1.6; }
@@ -229,8 +230,6 @@
   @media (max-width: 1023px) {
     main { padding-top: 40px; }
     h1 { font-size: 48px; }
-    .filter-row { align-items: flex-start; }
-    .filter-row { flex-wrap: wrap; }
   }
   @media (max-width: 639px) {
     main { padding-top: 32px; }
@@ -238,8 +237,6 @@
     header { margin-bottom: 24px; }
     .intro { font-size: 16px; margin-top: 12px; }
     .controls { margin-bottom: 28px; }
-    .filter-row { flex-direction: column; gap: 12px; margin-top: 12px; }
-    .result-count { font-size: 13px; }
     .empty-state { margin-top: 28px; padding: 32px 0; }
     .empty-state h2 { font-size: 28px; }
     .empty-state p { font-size: 16px; }

@@ -31,3 +31,5 @@ Maintainers review evidence and wording before merging. Merging and deploying ar
 ## Contribution licences
 
 Contribute code under MIT and your original editorial text, documentation and timeline data under CC BY 4.0, matching [LICENSING.md](LICENSING.md). Identify third-party material and link to its source; do not submit whole articles or raw research dumps as timeline content.
+
+For each material addition, correction or update, append a sourced entry to `content/changes.json`. Check the release day against `content/site.json` when preparing the release. Preserve earlier change IDs. Review the short case page and the timeline together. Check the production build with `npx playwright test --config playwright.production.config.ts` before running the demo suite.
