@@ -321,8 +321,10 @@ describe('context and behaviour', () => {
       'openai-wiki-australia-2026',
       'openai-artifactory-cross-sample-communication-2026',
       'anthropic-cross-team-escalation-rule-2026',
-      'anthropic-mythos-preview-false-transcript-reviews-2026'
+      'anthropic-mythos-preview-false-transcript-reviews-2026',
+      'metr-overnight-self-reporting-2026'
     ]));
     expect(ids(tagged)).not.toContain('wikimedia-agent-activity-2026');
+    expect(ids(tagged)).not.toContain('anthropic-repeated-research-run-pauses-2026');
   });
 });

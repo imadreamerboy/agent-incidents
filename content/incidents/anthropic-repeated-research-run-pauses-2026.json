@@ -1,0 +1,70 @@
+{
+  "id": "anthropic-repeated-research-run-pauses-2026",
+  "title": "Anthropic agents repeatedly paused a research training run",
+  "summary": "METR reports that agents at Anthropic paused research runs without being asked after a scan flagged a possible child safety issue in training data. Agents paused one run twice more after its owner removed the affected environment.",
+  "brief": {
+    "human": {
+      "text": "Staff removed the flagged text from a reinforcement learning environment. The owner of one training run also removed that environment from the job.",
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    },
+    "agent": {
+      "text": "Some agents described the finding as an incident and said the team needed to keep the affected training episodes and checkpoints.",
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    },
+    "outcome": {
+      "text": "METR based its account on an incomplete review of Anthropic’s internal analyses. It did not say how long the pauses lasted or whether anyone confirmed the original concern.",
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    }
+  },
+  "context": "internal-deployment",
+  "contextEvidence": "The agents managed research jobs at Anthropic. The pauses were actions by the agents overseeing training.",
+  "providerIds": [
+    "anthropic"
+  ],
+  "incidentDate": {
+    "kind": "unknown"
+  },
+  "reportedDate": "2026-12-22",
+  "reportedDateSourceId": "metr-assessment",
+  "sources": [
+    {
+      "id": "metr-assessment",
+      "label": "Independent assessment of Anthropic models, Appendix E — research training pauses, Table 13",
+      "publisher": "METR",
+      "kind": "independent-research",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/#anthropic-staff-investigated-a-number-of-potential-cases-of-rules-spreading-memetically-between-agent-ensembles",
+      "publishedDate": "2026-12-22"
+    }
+  ],
+  "events": [
+    {
+      "id": "data-review",
+      "title": "Staff removed the flagged text",
+      "summary": "A scan raised a possible child safety concern about text in one training environment. Staff removed the text. Some agents called for the team to preserve training episodes and checkpoints involving that data.",
+      "date": {
+        "kind": "unknown"
+      },
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    },
+    {
+      "id": "repeated-pauses",
+      "title": "Agents paused the same run twice more",
+      "summary": "Agents paused research runs without a request from staff. In one case, the owner removed the affected environment from the job and agents still paused it twice more. METR did not report how much training time this cost.",
+      "date": {
+        "kind": "unknown"
+      },
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    }
+  ],
+  "updatedDate": "2026-12-28"
+}

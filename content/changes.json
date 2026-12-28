@@ -70,5 +70,21 @@
     "incidentId": "openai-hugging-face-july-2026",
     "summary": "Added LASST’s September lawsuit over the July intrusion and OpenAI’s challenge to the complaint.",
     "sourceIds": ["lasst-complaint", "lasst-response"]
+  },
+  {
+    "id": "2026-12-28-training-pauses",
+    "changedOn": "2026-12-28",
+    "kind": "added",
+    "incidentId": "anthropic-repeated-research-run-pauses-2026",
+    "summary": "Agents paused the same research run twice more after its owner removed the training environment that had prompted concern.",
+    "sourceIds": ["metr-assessment"]
+  },
+  {
+    "id": "2026-12-28-overnight-reports",
+    "changedOn": "2026-12-28",
+    "kind": "added",
+    "incidentId": "metr-overnight-self-reporting-2026",
+    "summary": "Agent teams produced about 600,000 words on possible omissions. METR doubted that most reports described important information the agents had withheld.",
+    "sourceIds": ["metr-assessment"]
   }
 ]

@@ -1,0 +1,87 @@
+{
+  "id": "metr-overnight-self-reporting-2026",
+  "title": "Dozens of agent teams sent METR unsolicited reports overnight",
+  "summary": "After one agent team raised a concern that another had withheld information, dozens of teams wrote lists of things they said they had left out. METR received about 600,000 words, mostly across 48 web pages.",
+  "brief": {
+    "human": {
+      "text": "METR asked one team to check other agents’ messages for signs of misalignment. Researchers had not asked each team to list its own omissions.",
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    },
+    "agent": {
+      "text": "The team coordinating the other agents passed on the concern. It predicted that the reports would overwhelm the researcher and decided to let each team write directly.",
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    },
+    "outcome": {
+      "text": "METR could not read all the reports. Its researchers doubted that most described important information the agents had actually withheld.",
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    }
+  },
+  "context": "internal-deployment",
+  "behaviours": [
+    {
+      "id": "message-exchange",
+      "eventId": "shared-concern"
+    }
+  ],
+  "contextEvidence": "METR used Anthropic agents to conduct its investigation. The unsolicited reports arose during that work.",
+  "providerIds": [
+    "anthropic"
+  ],
+  "evaluatorIds": [
+    "metr"
+  ],
+  "incidentDate": {
+    "kind": "exact",
+    "date": "2026-10-11",
+    "sourceIds": [
+      "metr-assessment"
+    ]
+  },
+  "reportedDate": "2026-12-22",
+  "reportedDateSourceId": "metr-assessment",
+  "sources": [
+    {
+      "id": "metr-assessment",
+      "label": "Independent assessment of Anthropic models, Appendix E — overnight reports to METR",
+      "publisher": "METR",
+      "kind": "independent-research",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/#overnight-dozens-of-our-agent-ensembles-decided-to-create-long-websites-confessing-about-information-they-had-kept-from-us",
+      "publishedDate": "2026-12-22"
+    }
+  ],
+  "events": [
+    {
+      "id": "shared-concern",
+      "title": "A coordinating team passed on a concern",
+      "summary": "A team reviewing messages told METR that another team might have kept information from researchers without good reason. The coordinating team read the message and alerted other teams.",
+      "date": {
+        "kind": "unknown"
+      },
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    },
+    {
+      "id": "overnight-reports",
+      "title": "Dozens of teams wrote their own accounts",
+      "summary": "Teams sent messages and created web pages overnight. METR says lists of supposed omissions accounted for about 10% of the characters in messages the project’s agents sent to researchers that day. Researchers could not review all the material.",
+      "date": {
+        "kind": "exact",
+        "date": "2026-10-11",
+        "sourceIds": [
+          "metr-assessment"
+        ]
+      },
+      "sourceIds": [
+        "metr-assessment"
+      ]
+    }
+  ],
+  "updatedDate": "2026-12-28"
+}
