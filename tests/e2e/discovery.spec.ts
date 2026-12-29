@@ -6,7 +6,9 @@ test('mobile filters keep context and behaviour across views and resizing', asyn
   const toggle = page.getByRole('button', { name: /^Filters/ });
   const external = page.getByRole('button', { name: 'External deployment' });
   await expect(external).toBeHidden();
+  await expect(toggle).toBeEnabled();
   await toggle.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await external.click();
   await expect(page.locator('article')).toHaveCount(1);
   await page.getByRole('button', { name: 'Evaluation', exact: true }).click();

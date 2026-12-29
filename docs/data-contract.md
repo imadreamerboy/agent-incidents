@@ -19,7 +19,7 @@ Store exact calendar dates as `YYYY-MM-DD` strings and validate actual calendar 
 | `id` | Unique stable slug; filename matches ID |
 | `title` | Concise non-empty title |
 | `summary` | Plain-text account, normally one or two sentences |
-| `context` | Required: `external-deployment`, `internal-deployment`, `training`, `evaluation`, `mixed` or `unknown`; classify the originating task, not the affected system |
+| `context` | Required: `external-deployment`, `internal-deployment`, `training`, `evaluation`, `mixed`, `unknown` or `related-security`. Classify the originating task where known |
 | `contextEvidence` | Optional concise explanation of the authored context and its uncertainty |
 | `providerIds` | Non-empty array of unique IDs from the shared organisation registry; explicit `unknown` when unidentified |
 | `evaluatorIds` | Optional array of unique, known evaluator IDs from the same registry; omission means an empty list; `unknown` is not a valid evaluator |
@@ -158,6 +158,8 @@ Follow [the accepted collection decisions](collection.md) for current membership
 ## Execution context
 
 Context is explicitly authored in every incident. A controlled evaluation that affects a live third-party service remains `evaluation`; impact on an external system does not establish external deployment. `mixed` is reserved for a report explicitly covering multiple contexts, such as simulated training and evaluation examples. `unknown` preserves gaps or unresolved alternatives rather than assigning a likely context.
+
+Use `related-security` for explicitly selected security incidents affecting AI systems where the source establishes no agent action. The setting label distinguishes them from agent incidents with an unknown execution context. Omit agent actions and behaviour tags on these records.
 
 The initial classification follows the reviewed record prose. Wiki activity remains `unknown` because training versus evaluation is unresolved, even though the grouped Australian events have attributed research/training descriptions. RubyGems and the May Hugging Face activity have unspecified originating contexts. The 53 image uploads also remain `unknown`: “research agents” alone does not establish training, evaluation or deployment. These fields do not change inclusion, chronology or provider attribution.
 

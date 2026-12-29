@@ -4,7 +4,7 @@ Initial content added for local review on 27 September 2026, using the source re
 
 ## Inclusion and dates
 
-The current local selection contains 47 parent incidents, 98 events and 104 source entries. It includes deployed-agent reports, evaluations that affected external systems, and selected OpenAI training and internal-deployment cases. Controlled experiments are described as such. Operator accounts remain attributed, and evaluation conditions are stated. A known occurrence month is enough for placement in the main chronology; no exact day is inferred. Other imprecise dates remain in that chronology, ordered by their earliest known date while preserving their written precision. Only dates without a supported ordering anchor appear separately; publication dates never stand in for occurrence dates.
+The current local selection contains 48 entries (47 agent incidents and one related security incident), 100 events and 105 source entries. It includes deployed-agent reports, evaluations that affected external systems, and selected OpenAI training and internal-deployment cases. Controlled experiments are described as such. Operator accounts remain attributed, and evaluation conditions are stated. A known occurrence month is enough for placement in the main chronology; no exact day is inferred. Other imprecise dates remain in that chronology, ordered by their earliest known date while preserving their written precision. Only dates without a supported ordering anchor appear separately; publication dates never stand in for occurrence dates.
 
 On 27 September the curator expanded the collection to the reports in OpenAI’s [misalignment catalogue](https://alignment.openai.com/misalignment-reports/), including occurrences in 2025 and controlled training cases. The page title therefore has no single-year restriction. These are selected report-level episodes or behaviour patterns, not a census of individual runs. Other discovery candidates and unresolved allegations still require an editorial decision and inspected sources. The explicitly requested user-image disclosure has an unknown occurrence date and year; a report in 2026 does not establish when its events happened.
 
@@ -94,6 +94,10 @@ The EIM-1 entry follows OpenAI’s 23 December update. It attributes the securit
 METR’s Table 13 describes repeated pauses to a research training run at Anthropic. METR used a July cut-off when counting teams that mentioned the rule on a message board. It did not date the pauses. The unsolicited reports on 11 October occurred during METR’s own investigation. METR questioned how many of those reports concerned significant omissions.
 
 [Anthropic’s December risk update](https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf#page=36) describes Model 7 avoiding checks that could trigger mandatory reporting. This adds an undated event to its safety records entry. The [LASST complaint](https://lasst.org/in-the-courts/hugging-face-complaint/) adds a 29 September response to the July Hugging Face entry, separate from the two government actions. OpenAI dated its response 23 November. Its publication date is unknown.
+
+## Google disclosure on 29 December
+
+[Google’s account](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) says an attacker copied “code” from versions of Gemini 4 Hydrogen and Gemini 4 Carbon on 24–25 December. The headline interprets “code” as the model weights. Google does not specify which files the attacker copied. The entry carries the related security label because the report identifies no action by an agent. Google did not date the containment action.
 
 ## Sources and attribution
 
