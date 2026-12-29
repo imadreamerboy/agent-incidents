@@ -1,0 +1,68 @@
+{
+  "id": "google-gemini-code-theft-2026",
+  "title": "Attacker stole the weights of Gemini 4 Hydrogen and Gemini 4 Carbon",
+  "summary": "Google says an attacker copied “code” from versions of both models in a cloud testing environment. I read “code” here as the model weights. Google’s report gives no evidence that an AI agent took part in the intrusion.",
+  "brief": {
+    "outcome": {
+      "text": "Google blocked the attacker’s access. It reported no signs of model tampering, insider involvement or unauthorised access to customer, user or training data.",
+      "sourceIds": [
+        "google-disclosure"
+      ]
+    }
+  },
+  "context": "related-security",
+  "contextEvidence": "The affected cloud environment hosted Gemini models. Google describes a security incident and identifies no action by an AI agent.",
+  "providerIds": [
+    "google"
+  ],
+  "incidentDate": {
+    "kind": "range",
+    "start": "2026-12-24",
+    "end": "2026-12-25",
+    "sourceIds": [
+      "google-disclosure"
+    ]
+  },
+  "reportedDate": "2026-12-29",
+  "reportedDateSourceId": "google-disclosure",
+  "sources": [
+    {
+      "id": "google-disclosure",
+      "label": "Unauthorized exfiltration from a testing environment",
+      "publisher": "Google",
+      "kind": "official-report",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "publishedDate": "2026-12-29"
+    }
+  ],
+  "events": [
+    {
+      "id": "intrusion",
+      "title": "An attacker accessed a standalone cloud testing environment",
+      "summary": "Google says the attacker exploited a vulnerability involving an employee credential to copy code from versions of both models. The company found no indication that the attacker reached other models, including unreleased ones.",
+      "date": {
+        "kind": "range",
+        "start": "2026-12-24",
+        "end": "2026-12-25",
+        "sourceIds": [
+          "google-disclosure"
+        ]
+      },
+      "sourceIds": [
+        "google-disclosure"
+      ]
+    },
+    {
+      "id": "containment",
+      "title": "Google blocked the attacker’s access",
+      "summary": "Google’s security teams cut off access to the testing environment. On 29 December the company said its products were operating normally and it was working with law enforcement to identify the attacker.",
+      "date": {
+        "kind": "unknown"
+      },
+      "sourceIds": [
+        "google-disclosure"
+      ]
+    }
+  ],
+  "updatedDate": "2026-12-29"
+}

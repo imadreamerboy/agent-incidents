@@ -3,7 +3,7 @@ import type { Incident, IncidentDate, IncidentEvent, Provider, Source } from '..
 
 export type Mode = 'incident' | 'reported';
 export type Order = 'asc' | 'desc';
-export const CONTEXT_LABELS = { 'external-deployment': 'External deployment', 'internal-deployment': 'Internal deployment', training: 'Training', evaluation: 'Evaluation', mixed: 'Mixed contexts', unknown: 'Unknown context' } as const;
+export const CONTEXT_LABELS = { 'external-deployment': 'External deployment', 'internal-deployment': 'Internal deployment', training: 'Training', evaluation: 'Evaluation', mixed: 'Mixed contexts', unknown: 'Unknown context', 'related-security': 'Related security incident' } as const;
 export type ViewState = { mode: Mode; order: Order; providerIds: string[]; contexts?: Incident['context'][]; behaviours?: Behaviour[]; year?: string; month?: string };
 export type IncidentGroup = { id: 'dated' | 'unknown'; label: string | null; incidents: Incident[] };
 export type EventGroup = { id: 'dated' | 'unknown'; label: string | null; events: IncidentEvent[] };

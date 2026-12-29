@@ -106,3 +106,21 @@ test('case citations and chronology work without JavaScript', async ({ browser, 
   await expect(page.locator('#openai-eim1-goal-drift-2026')).toBeInViewport();
   await page.close();
 });
+
+test('related security reports keep their label in both chronologies and on case pages', async ({ page }) => {
+  const id = 'google-gemini-code-theft-2026';
+  const label = 'Related security incident';
+  await page.goto('/');
+  await page.getByRole('button', { name: label }).click();
+  const entry = page.locator('#' + id);
+  await expect(entry.locator('.context-label')).toHaveText(label);
+  await expect(entry.locator('.primary-date')).toContainText('24 Dec 2026 – 25 Dec 2026');
+  await expect(entry.locator('.dates time')).toHaveAttribute('datetime', '2026-12-29');
+  await expect(page.getByRole('status')).toContainText('1 related');
+  await page.getByRole('radio', { name: 'Reporting date' }).check();
+  await expect(page.locator('#report--' + id + '--google-disclosure .context-label')).toHaveText(label);
+  await page.goto('/incidents/' + id + '/');
+  await expect(page.locator('main .metadata')).toContainText(label);
+  await expect(page.locator('main .lead')).toContainText('no evidence that an AI agent took part');
+  await expect(page.locator('dt', { hasText: 'Agent actions' })).toHaveCount(0);
+});

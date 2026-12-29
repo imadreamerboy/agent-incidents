@@ -76,6 +76,17 @@ describe('public content contract', () => {
     value.sources.pop(); value.providerIds.push(value.providerIds[0]);
     expect(() => validate(value)).toThrow(/Provider IDs must be unique/);
   });
+  it('keeps related security reports separate from documented agent actions', () => {
+    const related = { ...record(), context: 'related-security', behaviours: [], brief: undefined };
+    expect(incidentSchema.safeParse(related).success).toBe(true);
+    for (const extra of [
+      { brief: { agent: { text: 'An agent acted.', sourceIds: ['example-report'] } } },
+      { behaviours: [{ id: 'message-exchange', eventId: 'task-assigned' }] }
+    ]) {
+      expect(() => incidentSchema.parse({ ...related, ...extra })).toThrow(/cannot attribute agent actions/);
+    }
+  });
+
   it('rejects unknown providers, unsafe URLs and mismatched filenames', () => {
     const value = record(); value.providerIds = ['missing'];
     expect(() => validate(value)).toThrow(/providerIds.0: Unknown provider/);

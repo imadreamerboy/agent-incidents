@@ -86,5 +86,13 @@
     "incidentId": "metr-overnight-self-reporting-2026",
     "summary": "Agent teams produced about 600,000 words on possible omissions. METR doubted that most reports described important information the agents had withheld.",
     "sourceIds": ["metr-assessment"]
+  },
+  {
+    "id": "2026-12-29-google-gemini",
+    "changedOn": "2026-12-29",
+    "kind": "added",
+    "incidentId": "google-gemini-code-theft-2026",
+    "summary": "Google describes the material copied from its test environment as “code”. I interpret that as the model weights. The report gives no evidence of AI agent involvement.",
+    "sourceIds": ["google-disclosure"]
   }
 ]

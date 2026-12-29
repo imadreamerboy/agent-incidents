@@ -32,10 +32,12 @@
       }))));
   let noun = $derived(data.demo ? 'examples' : 'incidents');
   let filtered = $derived(!!view.providerIds.length || !!view.contexts?.length || !!view.behaviours?.length || !!view.year);
+  let relatedCount = $derived(incidents.filter(i => i.context === 'related-security').length);
   let incidentCount = $derived(filtered ? `${incidents.length} of ${data.incidents.length} ${noun}` : `${incidents.length} ${incidents.length === 1 ? (data.demo ? 'example' : 'incident') : noun}`);
   let sourceCount = $derived(incidents.reduce((total, incident) => total + incident.sources.length, 0));
   let totalSources = $derived(data.incidents.reduce((total, incident) => total + incident.sources.length, 0));
-  let count = $derived(view.mode === 'incident' ? incidentCount : `${filtered ? `${sourceCount} of ${totalSources} sources` : `${sourceCount} ${sourceCount === 1 ? 'source' : 'sources'}`} · ${incidentCount}`);
+  let count = $derived((view.mode === 'incident' ? incidentCount : `${filtered ? `${sourceCount} of ${totalSources} sources` : `${sourceCount} ${sourceCount === 1 ? 'source' : 'sources'}`} · ${incidentCount}`)
+    + (relatedCount ? ` (${relatedCount} related)` : ''));
   let ordering = $derived(`${view.order === 'asc' ? 'Oldest' : 'Newest'} ${view.mode === 'incident' ? 'incidents' : 'sources'} first`);
   let visibleProviders = $derived(data.providers.filter((provider) => view.providerIds.includes(provider.id) || data.incidents.some((incident) => [...incident.providerIds, ...incident.evaluatorIds].includes(provider.id))));
 

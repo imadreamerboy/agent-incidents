@@ -86,6 +86,9 @@ export const incidentSchema = z.strictObject({
   events: z.array(incidentEventSchema).default([]),
   updatedDate: calendarDateSchema.optional()
 }).superRefine((incident, ctx) => {
+  if (incident.context === 'related-security' && (incident.brief?.agent || incident.behaviours?.length)) {
+    ctx.addIssue({ code: 'custom', path: ['context'], message: 'Related security incidents cannot attribute agent actions or behaviours' });
+  }
   const sources = new Map<string, (typeof incident.sources)[number]>();
   incident.sources.forEach((source, index) => {
     if (sources.has(source.id)) ctx.addIssue({ code: 'custom', path: ['sources', index, 'id'], message: 'Duplicate source ID' });
