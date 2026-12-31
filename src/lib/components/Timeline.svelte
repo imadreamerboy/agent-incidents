@@ -3,13 +3,14 @@
   import { groupIncidents, type Order } from '$lib/timeline';
   import IncidentEntry from './IncidentEntry.svelte';
 
-  let { incidents, providers, order, demo }: {
+  let { incidents, providers, order, demo, mode }: {
     incidents: Incident[];
+    mode: 'incident' | 'first';
     providers: Provider[];
     order: Order;
     demo: boolean;
   } = $props();
-  let groups = $derived(groupIncidents(incidents, order));
+  let groups = $derived(groupIncidents(incidents, order, mode));
 </script>
 
 <div class="timeline">
@@ -19,11 +20,11 @@
         {#if group.label}
           <h2 id={`group-${group.id}`} class="group-label"><span>{group.label}</span></h2>
         {:else}
-          <h2 id={`group-${group.id}`} class="sr-only">By incident date</h2>
+          <h2 id={`group-${group.id}`} class="sr-only">{mode === 'first' ? 'By first report' : 'By incident date'}</h2>
         {/if}
         <ol>
           {#each group.incidents as incident (incident.id)}
-            <li><IncidentEntry {incident} {providers} {demo} /></li>
+            <li><IncidentEntry firstReported={mode === 'first'} {incident} {providers} {demo} /></li>
           {/each}
         </ol>
       </section>

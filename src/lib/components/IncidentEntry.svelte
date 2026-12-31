@@ -6,10 +6,11 @@
   import IncidentAttribution from './IncidentAttribution.svelte';
   import EventTimeline from './EventTimeline.svelte';
 
-  let { incident, providers, demo }: {
+  let { incident, providers, demo, firstReported }: {
     incident: Incident;
     providers: Provider[];
     demo: boolean;
+    firstReported: boolean;
   } = $props();
 
   let incidentDate = $derived(formatIncidentDate(incident.incidentDate));
@@ -17,8 +18,10 @@
 
 <article id={incident.id} aria-labelledby={`${incident.id}-title`} class:unknown={incident.incidentDate.kind === 'unknown'}>
   <div class="primary-date">
-    <span class="date-caption">Incident</span>
-    {#if incident.incidentDate.kind === 'exact'}
+    <span class="date-caption" class:visible={firstReported}>{firstReported ? 'First reported' : 'Incident'}</span>
+    {#if firstReported}
+      <time datetime={incident.reportedDate}>{formatDate(incident.reportedDate)}</time>
+    {:else if incident.incidentDate.kind === 'exact'}
       <time datetime={incident.incidentDate.date}>{incidentDate}</time>
     {:else}
       <span>{incidentDate}</span>
@@ -26,20 +29,26 @@
   </div>
   <span class="node" aria-hidden="true"></span>
   <div class="content">
-    <IncidentAttribution {incident} {providers} />
+    <IncidentAttribution {incident} {providers} inline />
     <h3 id={`${incident.id}-title`}><a class="permalink" href={`#${incident.id}`}>{incident.title}</a></h3>
-    <p class="context-label">{CONTEXT_LABELS[incident.context]}
-      {#each incident.behaviours ?? [] as tag}
-        · <a href={`#event--${incident.id}--${tag.eventId}`}>{behaviourLabels[tag.id]}</a>
-      {/each}
-    </p>
-    <p class="summary">{incident.summary}</p>
-    <a class="case-link" href={`/incidents/${incident.id}/`}>View case<span class="sr-only"> — {incident.title}</span> <span aria-hidden="true">→</span></a>
-    <EventTimeline {incident} />
-    <SourceList sources={incident.sources} incidentId={incident.id} {demo} />
+    <div class="body">
+      <p class="context-label">{CONTEXT_LABELS[incident.context]}
+        {#each incident.behaviours ?? [] as tag}
+          · <a href={`#event--${incident.id}--${tag.eventId}`}>{behaviourLabels[tag.id]}</a>
+        {/each}
+      </p>
+      <p class="summary">{incident.summary}</p>
+      <a class="case-link" href={`/incidents/${incident.id}/`}>View case<span class="sr-only"> — {incident.title}</span> <span aria-hidden="true">→</span></a>
+      <EventTimeline {incident} />
+      <SourceList sources={incident.sources} incidentId={incident.id} {demo} />
+    </div>
   </div>
   <dl class="dates">
-    <div><dt>First reported</dt><dd><time datetime={incident.reportedDate}>{formatDate(incident.reportedDate)}</time></dd></div>
+    {#if firstReported}
+      <div><dt>Incident</dt><dd>{incidentDate}</dd></div>
+    {:else}
+      <div><dt>First reported</dt><dd><time datetime={incident.reportedDate}>{formatDate(incident.reportedDate)}</time></dd></div>
+    {/if}
   </dl>
 </article>
 
@@ -70,11 +79,15 @@
     .primary-date { font-size: 16px; }
   }
   @media (max-width: 639px) {
-    article { display: block; padding-left: 30px; }
+    article { display: flex; flex-wrap: wrap; align-items: center; gap: 0; padding-left: 22px; }
     .node { left: 0; top: 6px; }
-    .primary-date { margin-bottom: 12px; font-size: 16px; }
-    .date-caption { display: inline; margin-right: 8px; }
-    h3 { font-size: 22px; line-height: 1.3; }
+    .primary-date { margin-right: 14px; font-size: 14px; line-height: 24px; color: var(--secondary); }
+    .date-caption.visible { display: inline; margin-right: 5px; }
+    .date-caption:not(.visible) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .content { display: contents; }
+    h3, .body, .dates { flex: 0 0 100%; min-width: 0; }
+    .context-label { margin-top: 5px; }
+    h3 { order: -1; margin: 0 0 6px; font-size: 22px; line-height: 1.2; text-wrap: balance; }
     .summary { font-size: 16px; }
     .dates { gap: 8px 20px; padding-bottom: 0; font-size: 14px; }
     dd { font-size: 14px; }

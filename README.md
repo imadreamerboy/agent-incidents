@@ -4,9 +4,13 @@ A sourced timeline of unexpected AI-agent actions. Incident dates and reporting 
 
 This repository contains the website and its reviewed content: the timeline, individual cases, a [change log](https://agent-incidents.com/changes/) with [RSS](https://agent-incidents.com/changes.rss) and [JSON](https://agent-incidents.com/changes.json) feeds, About and methodology, Roadmap, and tip/correction page.
 
-Filter by provider, evaluator, setting or documented behaviour. On small screens, use Filters to open these controls. Select a year on the timeline to see its monthly counts, then select a month to narrow the list. The bars follow the provider and evaluator filters. Incidents count once, in their chronology month (the start month for ranges). Reports count each source by its publication month. Undated entries appear under All time.
+Filter by provider, evaluator, setting or documented behaviour. On smaller screens, open Filters to change these controls. The introduction, methodology and change log are in the timeline’s Menu.
 
-On wide screens, a compact jump rail shows your position in the timeline. In Incidents, each mark previews an entry's title and date. In Reports, each mark previews a publication month and source count, then jumps to that month's first report. Undated sources have a separate mark. The rail follows the selected filters, date view and sort order.
+All time previews the latest matching year while keeping the full list visible. The linear histogram follows the active filters. **Incident date** counts each case once in its chronology month (the start month for ranges). **First reported** counts it by the earliest known public report. **Sources** counts each source entry by publication date. Entries missing a date for the selected view stay in All time.
+
+Select a month to compare all three totals. Open a breakdown row to see the sources for the selected date and jump to the full timeline entry. The URL preserves the month, filters, order and chronology. For example, `/?mode=first&year=2026&month=09` lists cases first reported in September 2026.
+
+On wide screens, a compact jump rail shows your position in the timeline. In Incidents, each mark previews an entry's title and date. In Sources, each mark previews a publication month and source count, then jumps to that month's first report. Undated sources have a separate mark. Drag along the rail or use its previous and next buttons. Click a mark or Tab to the rail, then browse with ↑, ↓, Home or End. Tab again to read the selected entry. Press Enter on a mark to follow its link. The rail follows the selected filters, date view and sort order.
 
 ## Run locally
 

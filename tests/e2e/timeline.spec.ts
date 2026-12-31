@@ -10,7 +10,7 @@ test('evaluator filters preserve distinct roles in both views and copied links',
   const incident = page.locator('#example-unknown-date');
   await expect(incident.locator('.evaluators')).toHaveText('Evaluator: Example evaluator');
   await expect(incident.locator('.attribution .providers')).toHaveText('Model provider: Unknown');
-  await page.getByRole('radio', { name: 'Reporting date', exact: true }).check();
+  await page.getByRole('radio', { name: 'Sources', exact: true }).check();
   const report = page.locator('#report--example-unknown-date--example-report');
   await expect(page.locator('article')).toHaveCount(1);
   await expect(report.locator('.evaluators')).toHaveText('Evaluator: Example evaluator');
@@ -28,7 +28,7 @@ test('evaluator filters preserve distinct roles in both views and copied links',
   await expect(incident.locator('.attribution .providers')).toHaveText('Model provider: Unknown');
   await filters.getByRole('button', { name: 'Unknown provider', exact: true }).click();
   await expect(page.locator('article')).toHaveCount(1);
-  await page.getByRole('radio', { name: 'Reporting date', exact: true }).check();
+  await page.getByRole('radio', { name: 'Sources', exact: true }).check();
   await expect(page.locator('article')).toHaveCount(1);
 });
 
@@ -54,7 +54,7 @@ test('chronology, provider union and history stay in sync', async ({ page }) => 
   await page.getByRole('button', { name: 'Example lab B', exact: true }).click();
   await expect(articles).toHaveCount(5);
   await expect(page.locator('#example-multiple-providers')).toHaveCount(1);
-  await page.getByRole('radio', { name: 'Reporting date', exact: true }).check();
+  await page.getByRole('radio', { name: 'Sources', exact: true }).check();
   await expect(articles).toHaveCount(9);
   await expect(page.getByRole('status')).toContainText('sources');
   await expect(page.getByRole('status')).toContainText('5 of 7 examples');
@@ -75,7 +75,7 @@ test('chronology, provider union and history stay in sync', async ({ page }) => 
 
 test('copied links restore order, filters and source anchors; sources link back to the incident', async ({ page }) => {
   await page.goto('/?mode=reported&order=asc&providers=example-lab-b,example-lab-a,example-lab-b#report--example-incident-b--example-report');
-  await expect(page.getByRole('radio', { name: 'Reporting date', exact: true })).toBeChecked();
+  await expect(page.getByRole('radio', { name: 'Sources', exact: true })).toBeChecked();
   await expect(page.getByRole('button', { name: 'Oldest first', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('article')).toHaveCount(9);
   await expect(page).toHaveURL(/providers=example-lab-a%2Cexample-lab-b#report--example-incident-b--example-report$/);
@@ -100,7 +100,7 @@ test('date order combines all anchored precisions and reverses publications whil
   expect(await page.locator('article').evaluateAll((items) => items.map((item) => item.id))).toEqual(['example-approximate', 'example-month', 'example-range', 'example-incident-b', 'example-multiple-providers', 'example-incident-a', 'example-unknown-date']);
   await expect(page.locator('article').last()).toHaveAttribute('id', 'example-unknown-date');
   await expect(page).toHaveURL(/order=asc/);
-  await page.getByRole('radio', { name: 'Reporting date', exact: true }).check();
+  await page.getByRole('radio', { name: 'Sources', exact: true }).check();
   await expect(page.locator('article')).toHaveCount(11);
   await expect(page.locator('article').first()).toHaveAttribute('id', 'report--example-approximate--example-report');
   await expect(page.getByRole('heading', { name: 'Publication date unknown', exact: true })).toBeVisible();
@@ -123,7 +123,7 @@ test('multiple typed links stay with an incident and appear on their separate pu
     await expect(incident.getByText(type, { exact: true })).toBeVisible();
   }
   await expect(incident.locator('.sources svg')).toHaveCount(3);
-  await page.getByRole('radio', { name: 'Reporting date', exact: true }).check();
+  await page.getByRole('radio', { name: 'Sources', exact: true }).check();
   await expect(page.locator('article[id^="report--example-incident-a--"]')).toHaveCount(3);
   await expect(page.getByRole('heading', { name: '18 Sep 2026', exact: true })).toHaveCount(1);
   await expect(page.getByRole('heading', { name: '18 Nov 2026', exact: true })).toHaveCount(1);
@@ -170,8 +170,11 @@ test('keyboard controls retain focus and expose selection', async ({ page, brows
   await page.getByRole('radio', { name: 'Incident date', exact: true }).focus();
   await expect(page.getByRole('radio', { name: 'Incident date', exact: true })).toBeFocused();
   await page.keyboard.press('ArrowRight');
-  await expect(page.getByRole('radio', { name: 'Reporting date', exact: true })).toBeChecked();
-  await expect(page.getByRole('radio', { name: 'Reporting date', exact: true })).toBeFocused();
+  await expect(page.getByRole('radio', { name: 'First reported', exact: true })).toBeChecked();
+  await expect(page.getByRole('radio', { name: 'First reported', exact: true })).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('radio', { name: 'Sources', exact: true })).toBeChecked();
+  await expect(page.getByRole('radio', { name: 'Sources', exact: true })).toBeFocused();
   await page.keyboard.press(nextControl);
   await expect(page.getByRole('button', { name: 'Oldest first', exact: true })).toBeFocused();
   await page.keyboard.press(nextControl);
@@ -222,7 +225,11 @@ test('About, Roadmap and tip pages are reachable without search', async ({ page 
 
   await navigation.getByRole('link', { name: 'Roadmap' }).click();
   await expect(page.getByRole('heading', { name: 'Planned steps' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'URL checks', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Monthly breakdowns' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Planned steps' }).getByRole('heading', { level: 3 })).toHaveText([
+    /Compare evidence across cases/, /Expand behaviour tags/, /Host histories/, /Collection downloads/
+  ]);
+  await expect(page.getByRole('region', { name: 'Under consideration' })).toContainText('URL checks');
 
   await navigation.getByRole('link', { name: 'Send a tip' }).click();
   await expect(page.getByRole('heading', { name: 'Send a tip or correction' })).toBeVisible();
@@ -239,7 +246,7 @@ for (const width of [1440, 1024, 768, 390, 320]) {
     const multi = page.locator('#example-multiple-providers');
     await expect(multi.locator('.sources li')).toHaveCount(3);
     await expect(multi.locator('h3')).toBeVisible();
-    if (width < 640) await page.getByRole('button', { name: 'Filters', exact: true }).click();
+    if (width < 1024) await page.getByRole('button', { name: 'Filters', exact: true }).click();
     const controls = await page.locator('.providers button').evaluateAll((elements) => elements.map((element) => ({ width: element.getBoundingClientRect().width, height: element.getBoundingClientRect().height })));
     expect(controls.every((box) => box.width >= 44 && box.height >= 44)).toBe(true);
     await page.screenshot({ path: `output/playwright/${testInfo.project.name}/timeline-${width}.png`, fullPage: true });
@@ -247,7 +254,7 @@ for (const width of [1440, 1024, 768, 390, 320]) {
     await expect(page.locator('#event--example-incident-a--scope-crossed')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: `output/playwright/${testInfo.project.name}/events-${width}.png`, fullPage: true });
-    await page.getByRole('radio', { name: 'Reporting date', exact: true }).check();
+    await page.getByRole('radio', { name: 'Sources', exact: true }).check();
     await expect(page.locator('article')).toHaveCount(11);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: `output/playwright/${testInfo.project.name}/reports-${width}.png`, fullPage: true });

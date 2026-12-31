@@ -1,5 +1,28 @@
 import { test, expect } from '@playwright/test';
 
+test('mobile menu reveals the introduction and closes on navigation', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 600 });
+  await page.goto('/');
+  await expect(page.getByRole('radio', { name: 'Incident date' })).toBeEnabled();
+  const menu = page.locator('.mobile-menu summary');
+  const navigation = page.getByRole('navigation', { name: 'Primary' });
+  await expect(navigation).toHaveCount(0);
+  await menu.press('Enter');
+  await expect(navigation).toBeVisible();
+  await expect(page.locator('.mobile-menu .intro')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'How the collection works' })).toHaveAttribute('href', '/about/#methodology');
+  await page.getByRole('link', { name: 'What’s new' }).click();
+  await expect(page).toHaveURL('/changes/');
+  await expect(navigation).toHaveCount(0);
+  await menu.click();
+  await navigation.getByRole('link', { name: 'Timeline' }).click();
+  await expect(page).toHaveURL('/');
+  await expect(navigation).toHaveCount(0);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(navigation).toBeVisible();
+  await expect(page.getByRole('link', { name: 'How the collection works' })).toBeVisible();
+});
+
 test('mobile filters keep context and behaviour across views and resizing', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
@@ -18,7 +41,7 @@ test('mobile filters keep context and behaviour across views and resizing', asyn
   await toggle.click();
   await expect(toggle).toBeFocused();
   await expect(page.locator('.selection')).toContainText('Message exchange');
-  await page.getByRole('radio', { name: 'Reporting date' }).check();
+  await page.getByRole('radio', { name: 'Sources' }).check();
   await page.reload();
   await expect(page.locator('article')).toHaveCount(3);
   await page.setViewportSize({ width: 1024, height: 900 });

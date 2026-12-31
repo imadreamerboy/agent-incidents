@@ -3,7 +3,9 @@
   import { page } from '$app/state';
   import { afterNavigate, pushState, replaceState } from '$app/navigation';
   import type { Incident, Provider } from '$lib/content/schema';
-  import { dateHistogram, filterTimelineDate, matchingParents, hiddenTarget, formatIncidentDate, groupIncidents, groupReportMonths, parseView, serializeView, type ViewState } from '$lib/timeline';
+  import { chronologyLabels, formatDate, monthComparison, filterTimelineDate, matchingParents, hiddenTarget, formatIncidentDate, groupIncidents, groupReportMonths, parseView, serializeView, type ViewState } from '$lib/timeline';
+  import TimelineIntro from '$lib/components/TimelineIntro.svelte';
+  import MonthlyBreakdown from '$lib/components/MonthlyBreakdown.svelte';
   import DateHistogram from '$lib/components/DateHistogram.svelte';
   import ChronologyControl from '$lib/components/ChronologyControl.svelte';
   import FilterPanel from '$lib/components/FilterPanel.svelte';
@@ -21,14 +23,14 @@
   let view = $derived(parsed.state);
   let viewError = $derived(parsed.error);
   let matched = $derived(viewError ? [] : matchingParents(data.incidents, view));
-  let counts = $derived(dateHistogram(matched, view.mode));
   let incidents = $derived(filterTimelineDate(matched, view.mode, view.year, view.month));
+  let comparison = $derived(view.year && view.month ? monthComparison(matched, view.year, view.month) : undefined);
   let jumpItems = $derived(view.mode === 'reported'
     ? groupReportMonths(incidents, view.order).map((group) => ({
         id: group.id, label: group.label, date: `${group.sourceCount} ${group.sourceCount === 1 ? 'source' : 'sources'}`
       }))
-    : groupIncidents(incidents, view.order).flatMap((group) => group.incidents.map((incident) => ({
-        id: incident.id, label: incident.title, date: group.label ?? formatIncidentDate(incident.incidentDate)
+    : groupIncidents(incidents, view.order, view.mode).flatMap((group) => group.incidents.map((incident) => ({
+        id: incident.id, label: incident.title, date: view.mode === 'first' ? 'First reported ' + formatDate(incident.reportedDate) : group.label ?? formatIncidentDate(incident.incidentDate)
       }))));
   let noun = $derived(data.demo ? 'examples' : 'incidents');
   let filtered = $derived(!!view.providerIds.length || !!view.contexts?.length || !!view.behaviours?.length || !!view.year);
@@ -36,9 +38,9 @@
   let incidentCount = $derived(filtered ? `${incidents.length} of ${data.incidents.length} ${noun}` : `${incidents.length} ${incidents.length === 1 ? (data.demo ? 'example' : 'incident') : noun}`);
   let sourceCount = $derived(incidents.reduce((total, incident) => total + incident.sources.length, 0));
   let totalSources = $derived(data.incidents.reduce((total, incident) => total + incident.sources.length, 0));
-  let count = $derived((view.mode === 'incident' ? incidentCount : `${filtered ? `${sourceCount} of ${totalSources} sources` : `${sourceCount} ${sourceCount === 1 ? 'source' : 'sources'}`} · ${incidentCount}`)
+  let count = $derived((view.mode !== 'reported' ? incidentCount : `${filtered ? `${sourceCount} of ${totalSources} sources` : `${sourceCount} ${sourceCount === 1 ? 'source' : 'sources'}`} · ${incidentCount}`)
     + (relatedCount ? ` (${relatedCount} related)` : ''));
-  let ordering = $derived(`${view.order === 'asc' ? 'Oldest' : 'Newest'} ${view.mode === 'incident' ? 'incidents' : 'sources'} first`);
+  let ordering = $derived(`${view.order === 'asc' ? 'Oldest' : 'Newest'} ${view.mode === 'reported' ? 'sources' : 'incidents'} first`);
   let visibleProviders = $derived(data.providers.filter((provider) => view.providerIds.includes(provider.id) || data.incidents.some((incident) => [...incident.providerIds, ...incident.evaluatorIds].includes(provider.id))));
 
   let evaluatorOnlyIds = $derived(visibleProviders.filter((provider) => !data.incidents.some((incident) => incident.providerIds.includes(provider.id)) && data.incidents.some((incident) => incident.evaluatorIds.includes(provider.id))).map((provider) => provider.id));
@@ -144,13 +146,12 @@
 <main id="main-content" tabindex="-1">
   <header>
     <h1 id="page-title" tabindex="-1">Agent incidents</h1>
-    <p class="intro">Published reports describe AI agents leaking credentials, bypassing access restrictions and exchanging messages on public websites. This timeline brings those cases together, with their sources, dates and open questions.</p>
-    <p class="intro-links"><a href="/about/#methodology">How the collection works</a><a href="/changes/">What’s new</a></p>
+    <div class="introduction"><TimelineIntro /></div>
   </header>
 
-  <div class="controls">
+  <div class="controls" class:monthly={comparison}>
     <div class="view-controls">
-      <ChronologyControl mode={view.mode} disabled={!mounted || !!viewError} onchange={(mode) => changeView({ ...view, mode })} />
+      <ChronologyControl mode={view.mode} counts={comparison} disabled={!mounted || !!viewError} onchange={(mode) => changeView({ ...view, mode })} />
       <button
         class="order-control"
         type="button"
@@ -166,7 +167,7 @@
         </svg>
       </button>
     </div>
-    <DateHistogram {counts} year={view.year} month={view.month} mode={view.mode} disabled={!mounted || !!viewError}
+    <DateHistogram records={matched} year={view.year} month={view.month} mode={view.mode} disabled={!mounted || !!viewError}
       onchange={(year, month) => changeView({ ...view, year, month })} />
     <div class="filter-row">
       <FilterPanel providers={visibleProviders} {evaluatorOnlyIds} {view} count={viewError ? '' : count}
@@ -176,9 +177,15 @@
     <noscript><p class="no-script">Filtering and chronology controls need JavaScript. The full timeline is shown below in incident-date order.</p></noscript>
   </div>
 
-  <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">{mounted ? viewError ? 'This timeline view is unavailable. Reset the view to show the timeline.' : `${count}. ${view.mode === 'incident' ? 'Incident date' : 'Reporting date'}. ${ordering}.` : ''}</p>
+  <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">{mounted ? viewError ? 'This timeline view is unavailable. Reset the view to show the timeline.' : `${count}. ${chronologyLabels[view.mode]}. ${ordering}.` : ''}</p>
 
-  <TimelineJumpNav items={jumpItems} ariaLabel={view.mode === 'reported' ? 'Report months' : 'Timeline entries'} />
+  {#if view.year && view.month && incidents.length}
+    {#key view.year + view.month}
+      <MonthlyBreakdown records={matched} mode={view.mode} year={view.year} month={view.month} order={view.order} demo={data.demo} />
+    {/key}
+  {/if}
+
+  <TimelineJumpNav items={jumpItems} mode={view.mode} />
 
   <div id="timeline" tabindex="-1">
     {#if viewError}
@@ -201,7 +208,7 @@
       {#if view.mode === 'reported'}
         <ReportTimeline {incidents} providers={data.providers} order={view.order} demo={data.demo} {incidentHref} />
       {:else}
-        <Timeline {incidents} providers={data.providers} order={view.order} demo={data.demo} />
+        <Timeline {incidents} mode={view.mode} providers={data.providers} order={view.order} demo={data.demo} />
       {/if}
     {/if}
   </div>
@@ -210,13 +217,11 @@
 <BackToTop />
 
 <style>
-  main { padding-top: 48px; }
-  header { margin-bottom: 28px; }
-  h1 { margin: 0; font-size: clamp(48px, 4.45vw, 64px); line-height: 1.05; letter-spacing: -0.048em; font-weight: 700; }
-  .intro { margin: 16px 0 0; font-size: 17px; line-height: 1.5; color: var(--secondary); max-width: 76ch; }
-  .intro-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; font-size: 14px; }
-  .intro-links a { text-underline-offset: 3px; }
-  .controls { margin-bottom: 36px; }
+  main { padding-top: 32px; }
+  header { display: grid; grid-template-columns: 39% 1fr; gap: 30px; margin-bottom: 16px; }
+  h1 { margin: 0; font-size: clamp(44px, 4.1vw, 56px); line-height: 1.05; letter-spacing: -0.048em; font-weight: 700; }
+  .controls { margin-bottom: 26px; }
+  .controls.monthly { margin-bottom: 6px; }
   .view-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--rule); }
   .order-control { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: var(--ink); }
   .order-control:disabled { cursor: not-allowed; opacity: 0.45; }
@@ -230,20 +235,18 @@
   .text-button { margin: 16px 0 0; padding: 10px 0; min-height: 44px; border: 0; background: transparent; font-size: 16px; text-align: left; text-decoration: underline; text-underline-offset: 4px; }
   .no-script { font-size: 14px; color: var(--secondary); line-height: 1.5; }
   @media (max-width: 1023px) {
-    main { padding-top: 40px; }
-    h1 { font-size: 48px; }
+    main { padding-top: 0; }
+    header { display: block; margin: 0; }
+    /* The masthead already names the page. Keep the heading as a focus target. */
+    h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .introduction { display: none; }
+    .filter-row { margin-top: 0; border-bottom: 1px solid var(--rule); }
+    .controls { margin-bottom: 16px; }
   }
   @media (max-width: 639px) {
-    main { padding-top: 32px; }
-    h1 { font-size: 36px; line-height: 1.1; }
-    header { margin-bottom: 24px; }
-    .intro { font-size: 16px; margin-top: 12px; }
-    .controls { margin-bottom: 28px; }
+    .view-controls { gap: 6px; }
     .empty-state { margin-top: 28px; padding: 32px 0; }
     .empty-state h2 { font-size: 28px; }
     .empty-state p { font-size: 16px; }
-  }
-  @media (max-width: 359px) {
-    h1 { font-size: 32px; }
   }
 </style>
