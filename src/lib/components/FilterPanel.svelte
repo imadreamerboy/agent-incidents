@@ -72,7 +72,11 @@
   .toggle, .selection { display: none; }
   .note { margin: 6px 0; }
   @media (hover: hover) { button:hover { color: var(--ink); background: var(--hover); } }
-  @media (max-width: 639px) {
+  @media (min-width: 1024px) and (max-width: 1151px) {
+    .facets { display: block; }
+    [role='group'] button { padding-inline: 6px; }
+  }
+  @media (max-width: 1023px) {
     .bar { float: none; margin: 0; }
     .toggle { display: flex; gap: 7px; color: var(--ink); font-weight: 600; padding-left: 0; }
     .count { margin-left: auto; font-size: 13px; padding: 4px 0; }

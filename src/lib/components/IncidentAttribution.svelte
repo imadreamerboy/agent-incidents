@@ -1,16 +1,17 @@
 <script lang="ts">
   import type { Incident, Provider } from '$lib/content/schema';
 
-  let { incident, providers, compact = false }: {
+  let { incident, providers, compact = false, inline = false }: {
     incident: Pick<Incident, 'evaluatorIds' | 'providerIds'>;
     providers: Provider[];
     compact?: boolean;
+    inline?: boolean;
   } = $props();
   let evaluators = $derived(incident.evaluatorIds.map((id) => providers.find((provider) => provider.id === id)!));
   let modelProviders = $derived(incident.providerIds.map((id) => providers.find((provider) => provider.id === id)!));
 </script>
 
-<div class="attribution" class:compact>
+<div class="attribution" class:compact class:inline={inline && !evaluators.length}>
   {#if evaluators.length}
     <div class="attribution-row evaluators">
       <span class="role-label">{evaluators.length === 1 ? 'Evaluator' : 'Evaluators'}:</span>
@@ -41,5 +42,9 @@
   .compact { margin-top: 16px; }
   .compact .attribution-row { line-height: 1.5; }
   .compact .organisation { min-height: 18px; gap: 6px; font-size: 14px; }
-  @media (max-width: 639px) { .organisation { font-size: 16px; } }
+  @media (max-width: 639px) {
+    .organisation { font-size: 16px; }
+    .inline { max-width: 100%; }
+    .inline .organisation { font-size: 14px; }
+  }
 </style>

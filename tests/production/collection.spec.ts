@@ -24,7 +24,7 @@ test('production renders every reviewed anchor and publication exactly once', as
   await page.goto('/#' + events[0]);
   await page.reload();
   await expect(page.locator('#' + events[0])).toBeInViewport();
-  await page.getByRole('radio', { name: 'Reporting date' }).check();
+  await page.getByRole('radio', { name: 'Sources' }).check();
   await expect(page.locator('article')).toHaveCount(sources.length);
   expect(await rendered('article')).toEqual(sources.map(id => id.replace(/^source--/, 'report--')).sort());
   await expect(page.getByText('Evaluator:', { exact: true }).first()).toBeVisible();
@@ -63,6 +63,30 @@ test('every case has an independent static page and documents exclude the collec
     expect(body.byteLength).toBeLessThan(40000);
     expect(body.toString()).not.toContain(incidents[0].id);
   }
+});
+
+test('the first case fits in a short mobile browser alongside the monthly chart', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('radio', { name: 'Incident date' })).toBeEnabled();
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, height] of [[320, 480], [382, 425], [640, 480], [768, 480]]) {
+    await page.setViewportSize({ width, height });
+    await expect(page.locator('.months')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('article h3').first()).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('article .context-label').first()).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  }
+});
+
+test('a month comparison leaves room for the first headline above a multi-line attribution', async ({ page }) => {
+  await page.setViewportSize({ width: 382, height: 425 });
+  await page.goto('/?year=2026');
+  await page.getByRole('button', { name: /^September 2026,/ }).click();
+  await expect(page.locator('.segments.monthly')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.breakdown .title').first()).toBeInViewport({ ratio: 1 });
+  await page.locator('.breakdown > summary').click();
+  await expect(page.locator('article h3').first()).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
 
 test('production mobile filters and real behaviour links', async ({ page }) => {
@@ -117,10 +141,26 @@ test('related security reports keep their label in both chronologies and on case
   await expect(entry.locator('.primary-date')).toContainText('24 Dec 2026 – 25 Dec 2026');
   await expect(entry.locator('.dates time')).toHaveAttribute('datetime', '2026-12-29');
   await expect(page.getByRole('status')).toContainText('1 related');
-  await page.getByRole('radio', { name: 'Reporting date' }).check();
+  await page.getByRole('radio', { name: 'Sources' }).check();
   await expect(page.locator('#report--' + id + '--google-disclosure .context-label')).toHaveText(label);
   await page.goto('/incidents/' + id + '/');
   await expect(page.locator('main .metadata')).toContainText(label);
   await expect(page.locator('main .lead')).toContainText('no evidence that an AI agent took part');
   await expect(page.locator('dt', { hasText: 'Agent actions' })).toHaveCount(0);
+});
+
+test('monthly evidence links match the reviewed first reports and publications', async ({ page }) => {
+  const { incidents } = await collection;
+  const month = '2026-09';
+  const first = incidents.filter(i => i.reportedDate.startsWith(month));
+  const sources = incidents.flatMap(i => i.sources.filter(s => s.publishedDate?.startsWith(month)));
+  const evidence = () => page.locator('.breakdown .sources a').evaluateAll(links => links.map(a => a.getAttribute('href')).sort());
+  await page.goto('/?mode=first&year=2026&month=09');
+  await expect(page.locator('.breakdown .case')).toHaveCount(first.length);
+  expect(await evidence()).toEqual(first.map(i => i.sources.find(s => s.id === i.reportedDateSourceId)!.url).sort());
+  await page.getByRole('radio', { name: 'Sources' }).check();
+  await expect(page.locator('.segments .active b')).toHaveText(String(sources.length));
+  expect(await evidence()).toEqual(sources.map(s => s.url).sort());
+  const ids = await page.locator('[id]').evaluateAll(nodes => nodes.map(n => n.id));
+  expect(new Set(ids).size).toBe(ids.length);
 });

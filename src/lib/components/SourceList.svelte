@@ -23,7 +23,7 @@
 <ol class="sources" class:featured={!!headingId} aria-label="Sources">
   {#each sources as source, index (source.id)}
     <li id={incidentId ? `source--${incidentId}--${source.id}` : undefined}>
-      {#if !headingId}<span class="source-number" aria-hidden="true">{index + 1}</span>{/if}
+      {#if incidentId}<span class="source-number" aria-hidden="true">{index + 1}</span>{/if}
       <div class="source-content">
         {#if headingId}<h3 id={headingId}>{@render reference(source)}</h3>{:else}<div class="source-label">{@render reference(source)}</div>{/if}
         <div class="source-meta">

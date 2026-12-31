@@ -1,7 +1,8 @@
 import { contexts, behaviours, type Behaviour } from '../content/facets';
 import type { Incident, IncidentDate, IncidentEvent, Provider, Source } from '../content/schema';
 
-export type Mode = 'incident' | 'reported';
+export type Mode = 'incident' | 'first' | 'reported';
+export const chronologyLabels = { incident: 'Incident date', first: 'First reported', reported: 'Sources' } as const;
 export type Order = 'asc' | 'desc';
 export const CONTEXT_LABELS = { 'external-deployment': 'External deployment', 'internal-deployment': 'Internal deployment', training: 'Training', evaluation: 'Evaluation', mixed: 'Mixed contexts', unknown: 'Unknown context', 'related-security': 'Related security incident' } as const;
 export type ViewState = { mode: Mode; order: Order; providerIds: string[]; contexts?: Incident['context'][]; behaviours?: Behaviour[]; year?: string; month?: string };
@@ -23,7 +24,7 @@ export function parseView(search: URLSearchParams, providers: Provider[]): { sta
     if (search.getAll(key).length > 1) return { state: initial, error: `Unrecognised filter: repeated ${key} parameter.` };
   }
   const mode = search.get('mode') ?? 'incident';
-  if (mode !== 'incident' && mode !== 'reported') return { state: initial, error: 'Unrecognised filter: choose incident or reporting date.' };
+  if (mode !== 'incident' && mode !== 'first' && mode !== 'reported') return { state: initial, error: 'Unrecognised filter: choose Incident date, First reported or Sources.' };
   const order = search.get('order') ?? 'desc';
   if (order !== 'asc' && order !== 'desc') return { state: { ...initial, mode }, error: 'Unrecognised filter: choose ascending or descending order.' };
   const raw = search.get('providers');
@@ -80,8 +81,8 @@ export function hiddenTarget(hash: string, records: Incident[], view: ViewState)
   if (!hash) return false;
   const id = hash.slice(1);
   const visible = filterTimelineDate(matchingParents(records, view), view.mode, view.year, view.month);
-  if (id.startsWith('group-report-date--')) return !groupReports(visible).some(g => 'group-' + g.id === id);
-  if (id === 'group-dated' || id === 'group-unknown') return !groupIncidents(visible).some(g => 'group-' + g.id === id);
+  if (id.startsWith('group-report-date--')) return view.mode !== 'reported' || !groupReports(visible).some(g => 'group-' + g.id === id);
+  if (id === 'group-dated' || id === 'group-unknown') return view.mode === 'reported' || !groupIncidents(visible, view.order, view.mode).some(g => 'group-' + g.id === id);
   const parts = id.split('--');
   if (parts.length === 3 && ['report', 'source', 'event'].includes(parts[0])) {
     const [kind, parent, item] = parts;
@@ -89,7 +90,7 @@ export function hiddenTarget(hash: string, records: Incident[], view: ViewState)
     const record = visible.find(i => i.id === parent);
     return !record || !(kind === 'event' ? record.events : record.sources).some(s => s.id === item);
   }
-  return records.some(i => i.id === id) && (view.mode !== 'incident' || !visible.some(i => i.id === id));
+  return records.some(i => i.id === id) && (view.mode === 'reported' || !visible.some(i => i.id === id));
 }
 
 export function filterIncidents(incidents: Incident[], providerIds: string[]): Incident[] {
@@ -121,6 +122,7 @@ export function dateHistogram(incidents: Incident[], mode: Mode): Record<string,
   }
   for (const incident of incidents) {
     if (mode === 'incident') count(chronologyDate(incident.incidentDate));
+    else if (mode === 'first') count(incident.reportedDate);
     else for (const source of incident.sources) count(source.publishedDate);
   }
   return years;
@@ -132,14 +134,29 @@ export function filterTimelineDate(incidents: Incident[], mode: Mode, year?: str
   if (mode === 'incident') {
     return incidents.filter((incident) => chronologyDate(incident.incidentDate)?.startsWith(prefix));
   }
+  if (mode === 'first') return incidents.filter(incident => incident.reportedDate.startsWith(prefix));
   return incidents.flatMap((incident) => {
     const sources = incident.sources.filter((source) => source.publishedDate?.startsWith(prefix));
     return sources.length ? [{ ...incident, sources }] : [];
   });
 }
 
-export function groupIncidents(incidents: Incident[], order: Order = 'desc'): IncidentGroup[] {
+/** Compare the same calendar month across dates, before applying the date filter. */
+export function monthComparison(records: Incident[], year: string, month: string) {
+  const reported = filterTimelineDate(records, 'reported', year, month);
+  return {
+    dated: filterTimelineDate(records, 'incident', year, month).length,
+    firstReported: filterTimelineDate(records, 'first', year, month).length,
+    sources: reported.reduce((sum, record) => sum + record.sources.length, 0),
+    covered: reported.length
+  };
+}
+
+export function groupIncidents(incidents: Incident[], order: Order = 'desc', mode: 'incident' | 'first' = 'incident'): IncidentGroup[] {
   const byReport = (a: Incident, b: Incident) => dateCompare(a.reportedDate, b.reportedDate, order) || compare(a.id, b.id);
+  if (mode === 'first') {
+    return incidents.length ? [{ id: 'dated', label: null, incidents: [...incidents].sort(byReport) }] : [];
+  }
   const groups: IncidentGroup[] = [
     { id: 'dated', label: null, incidents: [] },
     { id: 'unknown', label: 'Incident date unknown', incidents: [] }
@@ -184,6 +201,31 @@ export function groupReports(incidents: Incident[], order: Order = 'desc'): Repo
   }));
   if (undated.length) groups.push({ id: 'report-date--unknown', label: 'Publication date unknown', date: null, entries: undated.sort(byIdentity) });
   return groups;
+}
+
+/** Keep the same order as the timeline, with one row per case and only the relevant citations. */
+export function monthRows(records: Incident[], mode: Mode, year: string, month: string, order: Order) {
+  const cases = filterTimelineDate(records, mode, year, month);
+  const published = mode === 'reported' ? cases : filterTimelineDate(records, 'reported', year, month);
+  const publications = new Map<string, { incident: Incident; sources: Source[]; target: string }>();
+  for (const group of groupReports(published, order)) {
+    for (const { id, incident, source } of group.entries) {
+      const row = publications.get(incident.id);
+      if (row) row.sources.push(source);
+      else publications.set(incident.id, { incident, sources: [source], target: id });
+    }
+  }
+  if (mode === 'reported') {
+    return [...publications.values()].map(row => ({ ...row, sourceCount: row.sources.length }));
+  }
+  return groupIncidents(cases, order, mode).flatMap(group => group.incidents.map(incident => {
+    const date = incident.incidentDate;
+    const ids = mode === 'first' ? [incident.reportedDateSourceId] : date.kind === 'unknown' ? [] : date.sourceIds;
+    return {
+      incident, sources: ids.map(id => incident.sources.find(s => s.id === id)!),
+      sourceCount: publications.get(incident.id)?.sources.length ?? 0, target: incident.id
+    };
+  }));
 }
 
 /** Navigation only: each month targets its first source in the visible daily chronology. */

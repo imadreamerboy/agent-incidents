@@ -47,12 +47,15 @@ Source labels must describe what the link opens. Multiple sources may support di
 
 `sourceIds` refer to sources within the same record and are required for known or imprecise date claims. Validate that date ranges are ordered. Month-start boundaries are internal ordering values, never displayed as exact occurrence dates. `sortDate` must be a valid `YYYY-MM-DD` calendar date; it is an editor-chosen chronology anchor, not a replacement for `label`. Explain its interpretation in `evidenceNote` and support it with the existing `sourceIds`. Labels are never parsed to manufacture anchors. An upper-bound reference may be used explicitly if the label and evidence note explain it; it must not be displayed as an exact occurrence day.
 
-## Two timeline views
+## Timeline views
 
 - **Incident date:** one entry per incident, with every source listed together. All anchored dates share a continuous newest/oldest chronology using the values above. Equal anchors use first-reported date in the selected direction, then stable ID. Unknown dates and approximate dates without `sortDate` remain in a final `Incident date unknown` section, ordered by first-reported date and stable ID within that section. A reporting date is never substituted as an incident-date anchor.
-- **Reporting date:** one entry per source, grouped by its own publication date. All sources released on the same day share a date group; ties use incident ID and source ID. Date groups follow the selected order. Sources without a publication date remain visible in a final `Publication date unknown` group and never inherit an incident's first-reported date.
+- **First reported** (`mode=first`) orders cases by `reportedDate` and uses the incident ID to break ties. Each case appears once, including cases with unknown incident dates. The first report links to `reportedDateSourceId`.
+- **Sources** (`mode=reported`) shows one entry per source, grouped by its own publication date. All sources released on the same day share a date group; ties use incident ID and source ID. Date groups follow the selected order. Sources without a publication date remain visible in a final `Publication date unknown` group and never inherit an incident's first-reported date.
 
 For example, an incident occurring in September with an official report on 18 September and independent research on 18 November appears once with both links in incident view, and twice on those publication dates in reporting view. Additional links are appended to the same `sources` array, not represented as duplicate incidents. Reporting counts distinguish sources from unique incidents.
+
+Selecting a month opens a breakdown above the full timeline. Filters apply before counting the three measures. Each row represents a case and links to the sources supporting its incident date, its first report, or its published sources in that month, depending on the active view. The monthly source column always counts source entries published that month. Several entries can cite the same publication.
 
 ## Source types
 
@@ -132,7 +135,7 @@ Keep any implementation fixtures separate from the real collection. The producti
 
 ## Provider and evaluator registry
 
-`content/providers.json` is the shared organisation registry. Membership alone does not assign a role: incidents reference it through `providerIds` and, where supported, `evaluatorIds`. Keep an unidentified third-party model under `providerIds: ["unknown"]` even when its evaluator is known. Both timeline views label an explicit evaluator separately from the model provider. Existing operator attributions, such as Meta’s internal agent, remain qualified by their summaries.
+`content/providers.json` is the shared organisation registry. Membership alone does not assign a role: incidents reference it through `providerIds` and, where supported, `evaluatorIds`. Keep an unidentified third-party model under `providerIds: ["unknown"]` even when its evaluator is known. All timeline views label an explicit evaluator separately from the model provider. Existing operator attributions, such as Meta’s internal agent, remain qualified by their summaries.
 
 Filters match either role using a union, with each incident and source counted once. Organisations appearing only as evaluators have an “(evaluator)” suffix in the filter. The existing `providers` URL parameter and `ViewState.providerIds` name are retained for shared-link compatibility; their selections now include evaluator IDs. For example, `?providers=tencent` selects Tencent’s evaluations without attributing the model to Tencent.
 

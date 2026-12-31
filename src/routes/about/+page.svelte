@@ -14,7 +14,7 @@
 
   <h2 id="methodology">What goes into the timeline</h2>
   <p>There are plenty of claims about agent behaviour. I focus on cases with supporting evidence that people can check, including reports from the labs themselves. Each entry links to its sources and makes clear which parts are reported observations and which are interpretations.</p>
-  <p>Cases from training, evaluations and everyday use are labelled by their setting. The timeline keeps the date of an incident separate from the dates of reports about it.</p>
+  <p>Cases from training, evaluations and everyday use are labelled by their setting. The timeline counts each case once by incident date or by its earliest known public report. The Sources view counts each source entry by publication date. One publication can cover several cases and appear under each of them.</p>
 
   <p>Setting describes the task an agent was running. An evaluation can affect a live service and still count as an evaluation. A single case can include reports from several labs.</p>
   <p>Entries labelled “Related security incident” cover attacks on AI systems where the report gives no evidence that an agent took part. The timeline counts these entries and shows how many carry that label.</p>

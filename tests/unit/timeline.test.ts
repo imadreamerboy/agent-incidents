@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Incident, IncidentEvent, Provider } from '../../src/lib/content/schema';
 import { loadCollection } from '../../src/lib/server/content';
-import { matchingParents, hiddenTarget, chronologyDate, dateHistogram, filterTimelineDate, filterIncidents, formatDate, formatIncidentDate, groupIncidents, groupReports, groupReportMonths, groupEvents, parseView, serializeView, toggleProvider } from '../../src/lib/timeline';
+import { matchingParents, hiddenTarget, chronologyDate, dateHistogram, monthComparison, monthRows, filterTimelineDate, filterIncidents, formatDate, formatIncidentDate, groupIncidents, groupReports, groupReportMonths, groupEvents, parseView, serializeView, toggleProvider } from '../../src/lib/timeline';
 
 let incidents: Incident[];
 let providers: Provider[];
@@ -94,6 +94,45 @@ describe('shareable URL state', () => {
 });
 
 describe('date filters and histogram', () => {
+  it('counts each first report once and keeps undated cases and citations in report order', () => {
+    const query = 'mode=first&year=2026&month=09';
+    const { state, error } = parseView(new URLSearchParams(query), providers);
+    expect(error).toBeNull();
+    expect(serializeView(state).toString()).toBe(query);
+    expect(dateHistogram(incidents, 'first')['2026']).toEqual([0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0]);
+    const rows = monthRows(incidents, 'first', '2026', '09', 'desc');
+    expect(rows.map(r => r.incident.reportedDate)).toEqual(incidents.map(i => i.reportedDate).sort().reverse());
+    expect(rows.map(r => r.sources.map(s => s.id))).toEqual(rows.map(r => [r.incident.reportedDateSourceId]));
+    expect(rows.find(r => r.incident.id === 'example-multiple-providers')?.sourceCount).toBe(3);
+    expect(hiddenTarget('#example-unknown-date', incidents, state)).toBe(false);
+    expect(hiddenTarget('#group-unknown', incidents, state)).toBe(true);
+    expect(hiddenTarget('#example-unknown-date', incidents, { ...state, month: '11' })).toBe(true);
+    expect(hiddenTarget('#event--example-incident-a--task-assigned', incidents, state)).toBe(false);
+  });
+
+  it('shows only evidence for the active date and groups publications by the first visible source', () => {
+    const shared = incidents.find(i => i.id === 'example-multiple-providers')!;
+    const record = { ...shared, incidentDate: { kind: 'exact' as const, date: '2026-09-11', sourceIds: ['example-statement'] } };
+    expect(monthRows([record], 'incident', '2026', '09', 'desc')[0].sources.map(s => s.id)).toEqual(['example-statement']);
+    expect(monthRows([record], 'first', '2026', '09', 'desc')[0].sources.map(s => s.id)).toEqual(['example-report']);
+    for (const order of ['asc', 'desc'] as const) {
+      const rows = monthRows(incidents, 'reported', '2026', '09', order);
+      expect(rows).toHaveLength(7);
+      expect(rows.flatMap(r => r.sources)).toHaveLength(9);
+      const publications = groupReports(filterTimelineDate(incidents, 'reported', '2026', '09'), order).flatMap(g => g.entries);
+      const first = publications.filter((entry, index) => publications.findIndex(r => r.incident.id === entry.incident.id) === index);
+      expect(rows.map(r => r.target)).toEqual(first.map(e => e.id));
+    }
+  });
+
+  it('distinguishes chronology, first reports and follow-ups for the same cases', () => {
+    const incident = incidents.find(i => i.id === 'example-incident-a')!;
+    const shared = incidents.find(i => i.id === 'example-multiple-providers')!;
+    const records: Incident[] = [incident, { ...shared, incidentDate: { kind: 'unknown' } }];
+    expect(monthComparison(records, '2026', '09')).toEqual({ dated: 1, firstReported: 2, sources: 4, covered: 2 });
+    expect(monthComparison(records, '2026', '11')).toEqual({ dated: 0, firstReported: 0, sources: 1, covered: 1 });
+  });
+
   it.each(['year=26', 'year=', 'month=09', 'year=2026&month=9', 'year=2026&month=00', 'year=2026&month=13', 'year=2025&year=2026', 'year=2026&month=04&month=05'])('rejects an invalid period %s', (query) => {
     expect(parseView(new URLSearchParams(query), providers).error).toMatch(/Unrecognised filter/);
   });
