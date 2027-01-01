@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import { page } from '$app/state';
-  import { afterNavigate, goto } from '$app/navigation';
+  import { afterNavigate, goto, snapshot } from '$app/navigation';
   import type { Incident, Provider } from '#lib/content/schema.ts';
   import { chronologyLabels, formatDate, monthComparison, filterTimelineDate, matchingParents, hiddenTarget, formatIncidentDate, groupIncidents, groupReportMonths, parseView, serializeView, type ViewState } from '#lib/timeline/index.ts';
   import TimelineIntro from '#lib/components/TimelineIntro.svelte';
@@ -79,6 +79,14 @@
     currentUrl = window.location.href;
   }
 
+  // Shallow navigation keeps focus on the control. Restore each history entry's
+  // scroll position after its filtered list has rendered.
+  snapshot({
+    id: 'timeline-scroll',
+    capture: () => window.scrollY,
+    restore: (top) => { void tick().then(() => window.scrollTo({ top, behavior: 'instant' })); }
+  });
+
   function revealFragment(fragment: string, scroll = true) {
     const target = document.getElementById(fragment);
     if (!target) return;
@@ -107,7 +115,6 @@
     readBrowserUrl();
     if (shallow) return;
     // A cross-view link can target an entry that appears only after this redraw.
-    // Leave popstate scrolling to Kit so Back/Forward retain saved positions.
     if ((type === 'link' || type === 'goto') && to?.url.hash) {
       const targetUrl = window.location.href;
       const fragment = to.url.hash.slice(1);
