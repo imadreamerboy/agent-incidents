@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { sourceKinds, type SourceKind } from '$lib/content/source-kinds';
+  import { sourceKinds, type SourceKind } from '#lib/content/source-kinds.ts';
   let { kind }: { kind: SourceKind } = $props();
 
   const paths: Record<SourceKind, string> = {

@@ -1,6 +1,6 @@
 export const prerender = true;
-import { loadCollection } from '$lib/server/content';
-import { canonicalUrl } from '$lib/site';
+import { loadCollection } from '#lib/server/content.ts';
+import { canonicalUrl } from '#lib/site.ts';
 export const GET = async () => {
   const collection = await loadCollection({ demo: process.env.INCIDENTS_DEMO === '1' });
   const paths = ['/', '/about/', '/roadmap/', '/submit/', '/changes/', ...collection.incidents.map(i => '/incidents/' + i.id + '/')];

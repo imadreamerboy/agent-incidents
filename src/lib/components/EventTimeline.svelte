@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Incident } from '$lib/content/schema';
-  import { formatIncidentDate, groupEvents } from '$lib/timeline';
+  import type { Incident } from '#lib/content/schema.ts';
+  import { formatIncidentDate, groupEvents } from '#lib/timeline/index.ts';
 
   let { incident }: { incident: Incident } = $props();
   let groups = $derived(groupEvents(incident.events));

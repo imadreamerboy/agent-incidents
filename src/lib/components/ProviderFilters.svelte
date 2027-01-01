@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Provider } from '$lib/content/schema';
+  import type { Provider } from '#lib/content/schema.ts';
 
   let { providers, evaluatorOnlyIds, selected, disabled = false, ontoggle, onreset }: {
     providers: Provider[];

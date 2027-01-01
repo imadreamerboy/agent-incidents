@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Incident, Provider } from '$lib/content/schema';
+  import type { Incident, Provider } from '#lib/content/schema.ts';
 
   let { incident, providers, compact = false, inline = false }: {
     incident: Pick<Incident, 'evaluatorIds' | 'providerIds'>;

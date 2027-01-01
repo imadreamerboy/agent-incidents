@@ -1,8 +1,8 @@
 <script lang="ts">
-  import PageMeta from '$lib/components/PageMeta.svelte';
-  import IncidentAttribution from '$lib/components/IncidentAttribution.svelte';
-  import SourceList from '$lib/components/SourceList.svelte';
-  import { CONTEXT_LABELS, formatDate, formatIncidentDate } from '$lib/timeline';
+  import PageMeta from '#lib/components/PageMeta.svelte';
+  import IncidentAttribution from '#lib/components/IncidentAttribution.svelte';
+  import SourceList from '#lib/components/SourceList.svelte';
+  import { CONTEXT_LABELS, formatDate, formatIncidentDate } from '#lib/timeline/index.ts';
   import type { PageProps } from './$types';
 
   let { data }: PageProps = $props();

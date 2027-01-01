@@ -1,6 +1,6 @@
 <script lang="ts">
-  import PageMeta from '$lib/components/PageMeta.svelte';
-  import { site } from '$lib/site';
+  import PageMeta from '#lib/components/PageMeta.svelte';
+  import { site } from '#lib/site.ts';
 </script>
 
 <PageMeta title="Roadmap" description="Explore monthly counts and see plans for comparing evidence, tagging behaviour, tracing host histories and downloading the collection." />

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { chronologyLabels, type Mode, type monthComparison } from '$lib/timeline';
+  import { chronologyLabels, type Mode, type monthComparison } from '#lib/timeline/index.ts';
 
   let { mode, counts, disabled = false, onchange }: {
     mode: Mode;

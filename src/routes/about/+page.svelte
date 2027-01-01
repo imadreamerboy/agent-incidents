@@ -1,5 +1,5 @@
 <script lang="ts">
-  import PageMeta from '$lib/components/PageMeta.svelte';
+  import PageMeta from '#lib/components/PageMeta.svelte';
 </script>
 
 <PageMeta title="About" description="A personal project for more transparency around AI-agent incidents." />

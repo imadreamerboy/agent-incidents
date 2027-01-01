@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { Provider } from '$lib/content/schema';
-  import { contexts, behaviours, behaviourLabels } from '$lib/content/facets';
-  import { CONTEXT_LABELS, toggleProvider, type ViewState } from '$lib/timeline';
+  import type { Provider } from '#lib/content/schema.ts';
+  import { contexts, behaviours, behaviourLabels } from '#lib/content/facets.ts';
+  import { CONTEXT_LABELS, toggleProvider, type ViewState } from '#lib/timeline/index.ts';
   import ProviderFilters from './ProviderFilters.svelte';
 
   let { providers, evaluatorOnlyIds, view, count, disabled, onchange }: {

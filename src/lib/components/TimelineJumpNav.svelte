@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { pushState } from '$app/navigation';
+  import { goto } from '$app/navigation';
   import { page } from '$app/state';
 
-  import type { Mode } from '$lib/timeline';
+  import type { Mode } from '#lib/timeline/index.ts';
 
   type JumpItem = { id: string; label: string; date: string; detail?: string };
   let { items, mode }: { items: JumpItem[]; mode: Mode } = $props();
@@ -118,7 +118,7 @@
     moveTo(index);
   }
 
-  function activate(event: MouseEvent & { currentTarget: HTMLAnchorElement }, index: number) {
+  async function activate(event: MouseEvent & { currentTarget: HTMLAnchorElement }, index: number) {
     dismissPreview();
     // Enter, modified clicks and opening a new tab keep native link behaviour.
     if (!event.detail || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -126,7 +126,7 @@
     // Pointer capture sends the release click back to the original link.
     if (dragged) return;
     const url = new URL(event.currentTarget.href);
-    if (url.href !== window.location.href) pushState(url, page.state);
+    if (url.href !== window.location.href) await goto(url, { shallow: true, state: page.state });
     moveTo(index);
     dismissPreview();
   }

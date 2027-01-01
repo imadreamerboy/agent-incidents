@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Source } from '$lib/content/schema';
-  import { formatDate } from '$lib/timeline';
+  import type { Source } from '#lib/content/schema.ts';
+  import { formatDate } from '#lib/timeline/index.ts';
   import SourceKind from './SourceKind.svelte';
 
   let { sources, demo, incidentId, headingId, showDates = true }: {
