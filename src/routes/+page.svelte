@@ -1,19 +1,19 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import { page } from '$app/state';
-  import { afterNavigate, pushState, replaceState } from '$app/navigation';
-  import type { Incident, Provider } from '$lib/content/schema';
-  import { chronologyLabels, formatDate, monthComparison, filterTimelineDate, matchingParents, hiddenTarget, formatIncidentDate, groupIncidents, groupReportMonths, parseView, serializeView, type ViewState } from '$lib/timeline';
-  import TimelineIntro from '$lib/components/TimelineIntro.svelte';
-  import MonthlyBreakdown from '$lib/components/MonthlyBreakdown.svelte';
-  import DateHistogram from '$lib/components/DateHistogram.svelte';
-  import ChronologyControl from '$lib/components/ChronologyControl.svelte';
-  import FilterPanel from '$lib/components/FilterPanel.svelte';
-  import Timeline from '$lib/components/Timeline.svelte';
-  import ReportTimeline from '$lib/components/ReportTimeline.svelte';
-  import PageMeta from '$lib/components/PageMeta.svelte';
-  import BackToTop from '$lib/components/BackToTop.svelte';
-  import TimelineJumpNav from '$lib/components/TimelineJumpNav.svelte';
+  import { afterNavigate, goto, snapshot } from '$app/navigation';
+  import type { Incident, Provider } from '#lib/content/schema.ts';
+  import { chronologyLabels, formatDate, monthComparison, filterTimelineDate, matchingParents, hiddenTarget, formatIncidentDate, groupIncidents, groupReportMonths, parseView, serializeView, type ViewState } from '#lib/timeline/index.ts';
+  import TimelineIntro from '#lib/components/TimelineIntro.svelte';
+  import MonthlyBreakdown from '#lib/components/MonthlyBreakdown.svelte';
+  import DateHistogram from '#lib/components/DateHistogram.svelte';
+  import ChronologyControl from '#lib/components/ChronologyControl.svelte';
+  import FilterPanel from '#lib/components/FilterPanel.svelte';
+  import Timeline from '#lib/components/Timeline.svelte';
+  import ReportTimeline from '#lib/components/ReportTimeline.svelte';
+  import PageMeta from '#lib/components/PageMeta.svelte';
+  import BackToTop from '#lib/components/BackToTop.svelte';
+  import TimelineJumpNav from '#lib/components/TimelineJumpNav.svelte';
 
   let { data }: { data: { incidents: Incident[]; providers: Provider[]; demo: boolean; updatedDate: string } } = $props();
   let currentUrl = $state<string | null>(null);
@@ -70,16 +70,22 @@
     const url = viewUrl(next);
     if (next.mode !== view.mode || next.year !== view.year || next.month !== view.month) url.hash = '';
     if (url.href !== window.location.href) {
-      pushState(url, page.state);
-      readBrowserUrl();
+      void goto(url, { shallow: true, state: page.state });
     }
   }
 
-  // Kit's shallow routing writes browser history without updating page.url.
-  // Keep one URL snapshot; all visible state is derived from its query string.
+  // Read the URL after Kit commits a shallow navigation or the browser restores history.
   function readBrowserUrl() {
     currentUrl = window.location.href;
   }
+
+  // Shallow navigation keeps focus on the control. Restore each history entry's
+  // scroll position after its filtered list has rendered.
+  snapshot({
+    id: 'timeline-scroll',
+    capture: () => window.scrollY,
+    restore: (top) => { void tick().then(() => window.scrollTo({ top, behavior: 'instant' })); }
+  });
 
   function revealFragment(fragment: string, scroll = true) {
     const target = document.getElementById(fragment);
@@ -104,11 +110,11 @@
     void tick().then(() => revealFragment(fragment, false));
   }
 
-  afterNavigate(({ type, to }) => {
+  afterNavigate(({ type, to, shallow }) => {
     if (!mounted) return;
     readBrowserUrl();
+    if (shallow) return;
     // A cross-view link can target an entry that appears only after this redraw.
-    // Leave popstate scrolling to Kit so Back/Forward retain saved positions.
     if ((type === 'link' || type === 'goto') && to?.url.hash) {
       const targetUrl = window.location.href;
       const fragment = to.url.hash.slice(1);
@@ -128,8 +134,7 @@
       if (!initial.error) {
         const canonical = viewUrl(initial.state);
         if (canonical.href !== window.location.href) {
-          replaceState(canonical, page.state);
-          readBrowserUrl();
+          await goto(canonical, { shallow: true, replace: true, state: page.state });
         }
       }
       await tick();

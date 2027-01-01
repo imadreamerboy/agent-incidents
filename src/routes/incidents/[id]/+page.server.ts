@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { loadCollection } from '$lib/server/content';
-import { publicRecord } from '$lib/server/public-record';
+import { loadCollection } from '#lib/server/content.ts';
+import { publicRecord } from '#lib/server/public-record.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 export const entries: EntryGenerator = async () => {

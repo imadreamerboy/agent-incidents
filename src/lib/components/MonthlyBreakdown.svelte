@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Incident } from '$lib/content/schema';
-  import { CONTEXT_LABELS, chronologyDate, formatDate, formatIncidentDate, monthRows, type Mode, type Order } from '$lib/timeline';
+  import type { Incident } from '#lib/content/schema.ts';
+  import { CONTEXT_LABELS, chronologyDate, formatDate, formatIncidentDate, monthRows, type Mode, type Order } from '#lib/timeline/index.ts';
   import SourceList from './SourceList.svelte';
 
   let { records, mode, year, month, order, demo }: {

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Incident, Provider } from '$lib/content/schema';
-  import { groupReports, type Order } from '$lib/timeline';
+  import type { Incident, Provider } from '#lib/content/schema.ts';
+  import { groupReports, type Order } from '#lib/timeline/index.ts';
   import ReportEntry from './ReportEntry.svelte';
 
   let { incidents, providers, order, demo, incidentHref }: {

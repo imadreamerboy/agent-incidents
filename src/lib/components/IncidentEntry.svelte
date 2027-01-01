@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { Incident, Provider } from '$lib/content/schema';
-  import { formatDate, formatIncidentDate, CONTEXT_LABELS } from '$lib/timeline';
-  import { behaviourLabels } from '$lib/content/facets';
+  import type { Incident, Provider } from '#lib/content/schema.ts';
+  import { formatDate, formatIncidentDate, CONTEXT_LABELS } from '#lib/timeline/index.ts';
+  import { behaviourLabels } from '#lib/content/facets.ts';
   import SourceList from './SourceList.svelte';
   import IncidentAttribution from './IncidentAttribution.svelte';
   import EventTimeline from './EventTimeline.svelte';

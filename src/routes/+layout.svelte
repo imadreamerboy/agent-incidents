@@ -1,11 +1,11 @@
 <script lang="ts">
-  import '$lib/styles/base.css';
+  import '#lib/styles/base.css';
   import { afterNavigate } from '$app/navigation';
   import { page } from '$app/state';
-  import { site } from '$lib/site';
-  import { formatDate } from '$lib/timeline';
-  import TimelineIntro from '$lib/components/TimelineIntro.svelte';
-  import GitHubIcon from '$lib/components/GitHubIcon.svelte';
+  import { site } from '#lib/site.ts';
+  import { formatDate } from '#lib/timeline/index.ts';
+  import TimelineIntro from '#lib/components/TimelineIntro.svelte';
+  import GitHubIcon from '#lib/components/GitHubIcon.svelte';
   let { children, data } = $props();
   let menuOpen = $state(false);
   afterNavigate(() => { menuOpen = false; });

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Incident, Provider, Source } from '$lib/content/schema';
-  import { formatIncidentDate, CONTEXT_LABELS } from '$lib/timeline';
+  import type { Incident, Provider, Source } from '#lib/content/schema.ts';
+  import { formatIncidentDate, CONTEXT_LABELS } from '#lib/timeline/index.ts';
   import SourceList from './SourceList.svelte';
   import IncidentAttribution from './IncidentAttribution.svelte';
 

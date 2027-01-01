@@ -1,4 +1,4 @@
-import { calendarDateSchema } from '$lib/content/schema';
+import { calendarDateSchema } from '#lib/content/schema.ts';
 import metadata from '../../content/site.json';
 import type { LayoutServerLoad } from './$types';
 

@@ -2,6 +2,40 @@ import { expect, test } from '@playwright/test';
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
+test('Back and Forward restore reading positions across rail jumps and filters', async ({ page }) => {
+  await page.goto('/');
+  const marks = page.getByRole('navigation', { name: 'Timeline entries' }).getByRole('link');
+  await expect(marks.first()).toHaveAttribute('aria-current', 'location');
+  const position = () => page.evaluate(() => window.scrollY);
+  await page.evaluate(() => window.scrollTo(0, 100));
+  await expect.poll(position).toBe(100);
+  await marks.nth(3).click();
+  await expect(marks.nth(3)).toHaveAttribute('aria-current', 'location');
+  const jumped = await position();
+  expect(jumped).toBeGreaterThan(100);
+  await page.goBack();
+  await expect.poll(position).toBe(100);
+  await page.goForward();
+  await expect.poll(position).toBe(jumped);
+
+  await page.goBack();
+  await expect.poll(position).toBe(100);
+  const provider = page.getByRole('button', { name: 'Example lab A', exact: true });
+  await provider.focus();
+  await page.keyboard.press('Space');
+  await expect(provider).toHaveAttribute('aria-pressed', 'true');
+  await expect(provider).toBeFocused();
+  await expect.poll(position).toBe(100);
+  await page.evaluate(() => window.scrollTo(0, 400));
+  await expect.poll(position).toBe(400);
+  await page.goBack();
+  await expect(provider).toHaveAttribute('aria-pressed', 'false');
+  await expect.poll(position).toBe(100);
+  await page.goForward();
+  await expect(provider).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(position).toBe(400);
+});
+
 test('the rail takes one Tab stop and browses entries without adding history', async ({ page, browserName }) => {
   await page.goto('/?order=asc');
   const rail = page.getByRole('navigation', { name: 'Timeline entries' });

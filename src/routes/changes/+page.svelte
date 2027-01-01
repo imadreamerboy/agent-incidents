@@ -1,6 +1,6 @@
 <script lang="ts">
-  import PageMeta from '$lib/components/PageMeta.svelte';
-  import { formatDate } from '$lib/timeline';
+  import PageMeta from '#lib/components/PageMeta.svelte';
+  import { formatDate } from '#lib/timeline/index.ts';
   import type { PageProps } from './$types';
   let { data }: PageProps = $props();
 </script>

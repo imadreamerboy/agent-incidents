@@ -1,5 +1,5 @@
-import { loadCollection } from '$lib/server/content';
-import { publicRecord } from '$lib/server/public-record';
+import { loadCollection } from '#lib/server/content.ts';
+import { publicRecord } from '#lib/server/public-record.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ parent }) => {

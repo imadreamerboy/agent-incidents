@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Incident } from '$lib/content/schema';
-  import { dateHistogram, monthComparison, type Mode } from '$lib/timeline';
+  import type { Incident } from '#lib/content/schema.ts';
+  import { dateHistogram, monthComparison, type Mode } from '#lib/timeline/index.ts';
 
   let { records, year, month, mode, disabled = false, onchange }: {
     records: Incident[];

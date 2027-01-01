@@ -1,6 +1,6 @@
 <script lang="ts">
-  import PageMeta from '$lib/components/PageMeta.svelte';
-  import { site } from '$lib/site';
+  import PageMeta from '#lib/components/PageMeta.svelte';
+  import { site } from '#lib/site.ts';
 </script>
 
 <PageMeta title="Send a tip or correction" description="Share a source for a missing case or a correction to an existing timeline entry." />
