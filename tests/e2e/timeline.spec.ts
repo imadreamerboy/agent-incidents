@@ -44,6 +44,7 @@ test('chronology, provider union and history stay in sync', async ({ page }) => 
   expect((await ids()).indexOf('example-incident-a')).toBeLessThan((await ids()).indexOf('example-incident-b'));
 
   const providerA = page.getByRole('button', { name: 'Example lab A', exact: true });
+  await expect(providerA).toBeEnabled();
   // Safari does not focus buttons on mouse click. Establish keyboard focus so
   // this assertion tests its preservation during filtering on every browser.
   await providerA.focus();
